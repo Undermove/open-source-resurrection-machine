@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Хала, 5–7 декабря</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column like a printed invite; hero band = river at dusk, then plain cards for facts */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --fg:#15211d; --muted:#5b6b64; --line:#d9e1dc;
+  --river:#1f4d45; --river-fg:#eaf3ef; --ember:#c4532a; --ember-soft:#f6e3da;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1715; --surface:#16211e; --fg:#e6eeea; --muted:#9bb0a7; --line:#26352f;
+  --river:#163a34; --river-fg:#e6f1ec; --ember:#ef8257; --ember-soft:#3a2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --surface:#16211e; --fg:#e6eeea; --muted:#9bb0a7; --line:#26352f;
+  --river:#163a34; --river-fg:#e6f1ec; --ember:#ef8257; --ember-soft:#3a2219; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--river);color:var(--river-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2.25rem;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero canvas{position:absolute;inset:auto 0 0 0;width:100%;height:70px;opacity:.35}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font:700 clamp(2rem,8vw,3.2rem)/1.05 var(--display);margin:.6rem 0 .8rem;text-wrap:balance}
+.lead{max-width:34rem;font-size:1.05rem;opacity:.92;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.chip{border:1px solid color-mix(in srgb,var(--river-fg) 35%,transparent);border-radius:999px;padding:.3rem .75rem;font-size:.9rem}
+main{padding-block:1.75rem 3rem;display:grid;gap:1.75rem}
+section{display:grid;gap:.75rem}
+h2{font:500 1.05rem/1.2 var(--display);margin:0;text-wrap:balance}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.links{display:grid;gap:.5rem}
+.link{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500}
+.link:hover,.link:focus-visible{border-color:var(--ember);outline:none}
+.link small{color:var(--muted);font-weight:400}
+.link .go{color:var(--ember);font-weight:600;white-space:nowrap}
+.primary{background:var(--ember);border-color:var(--ember);color:#fff}
+.primary small,.primary .go{color:#fff}
+.day{display:grid;grid-template-columns:5.5rem 1fr;gap:.25rem 1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0;padding-top:0}
+.day b{font:500 .95rem/1.3 var(--display)}
+.day span{color:var(--muted);font-size:.85rem;display:block}
+.day ol{margin:0;padding-left:1.1rem;display:grid;gap:.2rem}
+.people{display:flex;flex-wrap:wrap;gap:.5rem}
+.person{background:var(--ember-soft);color:var(--fg);border-radius:999px;padding:.35rem .85rem;font-weight:500}
+.money{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;font-variant-numeric:tabular-nums}
+.money .total{font-weight:600;border-top:1px solid var(--line);padding-top:.5rem}
+.note{color:var(--muted);font-size:.9rem;margin:0}
+ul.bring{margin:0;padding-left:1.1rem;columns:2 14rem;column-gap:1.5rem}
+ul.bring li{break-inside:avoid;margin-bottom:.25rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.grid2 .card{min-width:0}
+.grid2 h3{font:600 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.grid2 ul{margin:0;padding-left:1.1rem}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:1.1rem .9rem;padding:.5rem .25rem}
+.pol{margin:0;background:#fffdf8;padding:.45rem .45rem .2rem;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative;transition:transform .25s ease}
+.pol::before{content:"";position:absolute;top:-.55rem;left:50%;width:3.2rem;height:1.1rem;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--ember) 35%,transparent);opacity:.8}
+.pol img,.pol video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:1px;background:#ddd}
+.pol.wide{grid-column:span 2}
+.pol.wide img,.pol.wide video{aspect-ratio:4/3}
+.pol figcaption{font:500 .8rem/1.25 var(--body);color:#2b2b2b;text-align:center;padding:.4rem .2rem .3rem}
+.r1{transform:rotate(-3deg)}.r2{transform:rotate(2.5deg)}.r3{transform:rotate(-1.5deg)}.r4{transform:rotate(3deg)}.r5{transform:rotate(-2.5deg)}.r6{transform:rotate(1.5deg)}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:2}
+@media (max-width:520px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.pol{transition:none}}
+.game{display:grid;gap:.75rem;padding:.9rem}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem}
+.pick button{display:flex;align-items:center;gap:.45rem;font:500 .9rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem .25rem .25rem;cursor:pointer}
+.pick button img{width:1.9rem;height:1.9rem;border-radius:50%;object-fit:cover}
+.pick button.on{border-color:var(--ember);background:var(--ember-soft)}
+.pick button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.score{font:500 1.4rem/1 var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.score small{display:block;font:400 .75rem var(--body);color:var(--muted);margin-top:.2rem}
+#run{width:100%;height:auto;aspect-ratio:680/220;display:block;border-radius:10px;background:var(--bg);touch-action:manipulation;cursor:pointer}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:2rem}
+@media (max-width:420px){.day{grid-template-columns:1fr}}
+</style>
+</head><body>
+
+<header class="hero">
+  <canvas id="river" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">День рождения Димы · домик с баней у реки</div>
+    <h1>Хала, 5–7 декабря</h1>
+    <p class="lead">Едем в село Хала, это 30–40 минут от Батуми. Будут шашлык и баня у реки. Выезжаем в субботу в 15:00, в 16:00 уже на месте. Вторая ночь по желанию: кто хочет, остаётся до понедельника.</p>
+    <div class="chips"><span class="chip">сб 5 — пн 7 декабря</span><span class="chip">1 или 2 ночи</span><span class="chip">6 человек</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Куда едем</h2>
+    <div class="links">
+      <a class="link primary" href="https://www.google.com/maps/place/Khala+Riverside+by+Green+Zyland/@41.7092309,41.8019312,17z/data=!4m6!3m5!1s0x405d63b9daae0037:0xd212d30d15f26541!8m2!3d41.7092309!4d41.8019312" target="_blank" rel="noopener"><span>Khala Riverside by Green Zyland<br><small>Точка в Google Maps</small></span><span class="go">Открыть</span></a>
+      <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.7092309,41.8019312" target="_blank" rel="noopener"><span>Маршрут из Батуми<br><small>около 25 км на машине</small></span><span class="go">Проложить</span></a>
+      <a class="link" href="https://www.instagram.com/banya_khala_riverside/" target="_blank" rel="noopener"><span>@banya_khala_riverside<br><small>Instagram: домики и баня</small></span><span class="go">Смотреть</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как добираемся</h2>
+    <div class="card">
+      <div class="day"><div><b>15:00</b><span>выезд</span></div><ol>
+        <li>Собираемся у нас с Женей на <a href="https://www.google.com/maps/search/?api=1&amp;query=41.6406029,41.6276240" target="_blank" rel="noopener">Лермонтова, 57</a>. Бабур подходит туда, Саня подъезжает на машине, и едем вчетвером на Саниной машине.</li>
+        <li>Софье с Женьком я вызову такси от «Магнолии» или откуда скажете, прямо до места.</li></ol></div>
+      <div class="day"><div><b>16:00</b><span>на месте</span></div><ol>
+        <li>Заселяемся в домик и раскладываемся.</li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Кто едет</h2>
+    <div class="people"><span class="person">Дима</span><span class="person">Женя</span><span class="person">Софа</span><span class="person">Женёк</span><span class="person">Бабур</span><span class="person">Саня</span></div>
+  </section>
+
+  <section>
+    <h2>План</h2>
+    <div class="card">
+      <div class="day"><div><b>Суббота</b><span>5 декабря</span></div><ol>
+        <li>15:00 выезжаем из Батуми.</li>
+        <li>16:00 приезжаем и заселяемся.</li>
+        <li>Собираемся вместе и жарим шашлык.</li>
+        <li>Баня забронирована на 4 часа: примерно с 20:00 она раскочегарена, ходим туда до полуночи.</li>
+        <li>Бассейн там вроде есть, но будет ли он работать, пока непонятно.</li>
+        <li>Дальше тусуемся сколько хочется, хоть до утра.</li></ol></div>
+      <div class="day"><div><b>Воскресенье</b><span>6 декабря</span></div><ol>
+        <li>Просыпаемся без будильника.</li>
+        <li>Кто хочет домой, спокойно собирается и едет.</li>
+        <li>Кто остаётся, отдыхает: афтепати, фильм, чипсы.</li></ol></div>
+      <div class="day"><div><b>Понедельник</b><span>7 декабря</span></div><ol>
+        <li>Для тех, кто остался на вторую ночь: без спешки собираемся и уезжаем.</li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Еда и напитки</h2>
+    <div class="grid2">
+      <div class="card"><h3>Еда</h3><ul>
+        <li>Мясо на мангал, 4 кг: шея, бёдра, купаты</li>
+        <li>Сыры, овощи, хлеб и лаваш</li>
+        <li>Снеки, орехи, оливки</li>
+        <li>Завтраки на два утра</li>
+        <li>Торт, а на угли картошка с сулугуни и камамбер</li></ul></div>
+      <div class="card"><h3>Напитки</h3><ul>
+        <li>Пиво, около 20 бутылок</li>
+        <li>Соджу, обычное и фруктовое</li>
+        <li>Что-то кислое: гозе или сидр</li>
+        <li>Безалкогольное пиво, Cola Zero, соки</li>
+        <li>Вода, 10–12 л</li></ul></div>
+    </div>
+    <p class="note">Еду и напитки с собой брать не нужно.</p>
+  </section>
+
+  <section>
+    <h2>Что взять с собой</h2>
+    <div class="card"><ul class="bring">
+      <li>Купальник или плавки</li>
+      <li>Шлёпанцы для бани</li>
+      <li>Тёплую кофту: у реки вечером прохладно</li>
+      <li>Удобную обувь для прогулки</li>
+      <li>Зарядку</li>
+      <li>Настолки, если есть</li></ul></div>
+  </section>
+
+  <section>
+    <h2>Мы примерно такие</h2>
+    <div class="board">
+      <figure class="pol r1"><img src="img/p8.jpg" alt="Бородатый друг среди мандаринов" loading="lazy"><figcaption>Женёк отвечает за мандарины</figcaption></figure>
+      <figure class="pol r2 wide"><img src="img/p4.jpg" alt="Селфи в шапке с Бэтменом на фоне Эйфелевой башни" loading="lazy"><figcaption>Бэтмен в отпуске</figcaption></figure>
+      <figure class="pol r3"><img src="img/p1.jpg" alt="Белый кот спит, прижавшись носом к стеклу" loading="lazy"><figcaption>Уже в режиме бани</figcaption></figure>
+      <figure class="pol r4"><video src="img/v1.mp4" autoplay muted loop playsinline aria-label="Разжигают горелку в тумане"></video><figcaption>Шеф разжигает горелку</figcaption></figure>
+      <figure class="pol r5"><img src="img/p2.jpg" alt="Селфи с бокалом красного вина во дворце" loading="lazy"><figcaption>Сомелье на задании</figcaption></figure>
+      <figure class="pol r6"><img src="img/p10.jpg" alt="Девушка с трекинговыми палками на горной дороге" loading="lazy"><figcaption>Походный режим включён</figcaption></figure>
+      <figure class="pol r1 wide"><img src="img/p7.jpg" alt="Человек на сапе в море" loading="lazy"><figcaption>Капитан сапа</figcaption></figure>
+      <figure class="pol r2"><img src="img/p5.jpg" alt="Луна в телескоп" loading="lazy"><figcaption>Если не будет тумана, смотрим на звёзды</figcaption></figure>
+      <figure class="pol r3 wide"><video src="img/v2.mp4" autoplay muted loop playsinline aria-label="Чайник на горелке в тумане"></video><figcaption>Чай в тумане, классика</figcaption></figure>
+      <figure class="pol r4"><img src="img/p3.jpg" alt="Эйфелева башня вечером снизу" loading="lazy"><figcaption>Не Хала, но тоже светится</figcaption></figure>
+      <figure class="pol r5 wide"><img src="img/p9.jpg" alt="Кот спит на спине в лежанке" loading="lazy"><figcaption>Остаётся за старшего</figcaption></figure>
+      <figure class="pol r6"><img src="img/p6.jpg" alt="Закат над морем" loading="lazy"><figcaption>Закат по расписанию</figcaption></figure>
+      <figure class="pol r1 wide"><img src="img/p12.jpg" alt="Привал на склоне с видом на горы" loading="lazy"><figcaption>Привал с видом</figcaption></figure>
+      <figure class="pol r2 wide"><video src="img/v3.mp4" autoplay muted loop playsinline aria-label="Походный стол с чайником"></video><figcaption>Завтрак будет примерно так</figcaption></figure>
+      <figure class="pol r3 wide"><img src="img/p11.jpg" alt="Горелка, чайник и контейнеры на походном столике" loading="lazy"><figcaption>Кухня готова</figcaption></figure>
+      <figure class="pol r4 wide"><img src="img/p20.jpg" alt="Селфи у мангала с решёткой мяса" loading="lazy"><figcaption>Шашлык, дубль два: 5 декабря</figcaption></figure>
+      <figure class="pol r5"><img src="img/p26.jpg" alt="Кот сидит на ободранной кушетке" loading="lazy"><figcaption>«Это не я»</figcaption></figure>
+      <figure class="pol r6 wide"><img src="img/p21.jpg" alt="Двое у мангала с дымом" loading="lazy"><figcaption>Отдел контроля шашлыка</figcaption></figure>
+      <figure class="pol r1"><img src="img/p19.jpg" alt="Двое под навесом, у девушки в руке чипсина" loading="lazy"><figcaption>Когда спросили, кто доел чипсы</figcaption></figure>
+      <figure class="pol r2"><img src="img/p24.jpg" alt="Кот лежит на спине в гамаке на окне" loading="lazy"><figcaption>Уровень расслабления после бани</figcaption></figure>
+      <figure class="pol r3 wide"><img src="img/p13.jpg" alt="Закат на пляже в Батуми" loading="lazy"><figcaption>Закат без фильтров</figcaption></figure>
+      <figure class="pol r4"><img src="img/p15.jpg" alt="Два кота у балконных дверей" loading="lazy"><figcaption>Охрана квартиры на выходные</figcaption></figure>
+      <figure class="pol r5 wide"><img src="img/p17.jpg" alt="Чёрно-белый кот смотрит в камеру зелёными глазами" loading="lazy"><figcaption>Не одобряет, что его не берут</figcaption></figure>
+      <figure class="pol r6"><img src="img/p18.jpg" alt="Селфи в кепке у скейтпарка" loading="lazy"><figcaption>Турист в своём городе</figcaption></figure>
+      <figure class="pol r1"><img src="img/p14.jpg" alt="Кот спит, уткнувшись в красную подушку" loading="lazy"><figcaption>Тренируется спать после бани</figcaption></figure>
+      <figure class="pol r2 wide"><img src="img/p27.jpg" alt="Закат над домами из окна" loading="lazy"><figcaption>Вид из окна, пока собираемся</figcaption></figure>
+      <figure class="pol r3"><img src="img/p23.jpg" alt="Тарелки с картошкой, котлетами, свёклой, сыром и овощами" loading="lazy"><figcaption>Завтрак, если хозяева накормят</figcaption></figure>
+      <figure class="pol r4 wide"><img src="img/p16.jpg" alt="Облака над морем, похожие на горы" loading="lazy"><figcaption>Горы или облака? Спорим в машине</figcaption></figure>
+      <figure class="pol r5 wide"><img src="img/p22.jpg" alt="Вечерняя набережная с разобранным аттракционом-драконом" loading="lazy"><figcaption>Батуми после сезона</figcaption></figure>
+      <figure class="pol r6 wide"><img src="img/p25.jpg" alt="Серый диван у шкафа" loading="lazy"><figcaption>Диван ждёт нас в понедельник</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Мандариновый забег</h2>
+    <p class="note">Выбери бегуна и прыгай через мандарины, шампуры и котов. Пробел, стрелка вверх или тап по полю.</p>
+    <div class="game card">
+      <div class="game-top">
+        <div class="pick" id="pick" role="group" aria-label="Бегун"></div>
+        <div class="score"><span id="score">0</span><small>рекорд <span id="best">0</span></small></div>
+      </div>
+      <canvas id="run" width="680" height="220" aria-label="Игра: бегун прыгает через мандарины"></canvas>
+    </div>
+  </section>
+
+  <footer>Вопросы пишите Диме в Telegram.</footer>
+</main>
+
+<script>
+(function(){
+  const c=document.getElementById('river'); if(!c) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctx=c.getContext('2d'); let t=0;
+  function size(){c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio}
+  function draw(){
+    const w=c.width,h=c.height; ctx.clearRect(0,0,w,h);
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--river-fg').trim()||'#fff';
+    for(let k=0;k<3;k++){
+      ctx.beginPath(); ctx.strokeStyle=col; ctx.lineWidth=1.5*devicePixelRatio; ctx.globalAlpha=.5-k*.12;
+      for(let x=0;x<=w;x+=6){const y=h*(.35+k*.22)+Math.sin(x/(60*devicePixelRatio)+t+k)*5*devicePixelRatio; x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+      ctx.stroke();
+    }
+    if(!reduce){t+=.015; requestAnimationFrame(draw)}
+  }
+  size(); addEventListener('resize',size); draw();
+})();
+
+(function(){
+  const cv=document.getElementById('run'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=680, H=220, G=180;
+  const cast=[['dima','Дима'],['zhenek','Женёк'],['zhenya','Женя'],['sanya','Саня'],['chips-girl','Софа'],['curly','Бабур']];
+  const faces={}, $pick=document.getElementById('pick');
+  cast.forEach(([id,name],i)=>{faces[id]=new Image(); faces[id].src='img/face-'+id+'.jpg'; faces[id].onload=()=>{ if(state!=='run') draw() };
+    const b=document.createElement('button'); b.type='button'; b.id='pick-'+id; b.className=i?'':'on'; b.setAttribute('aria-pressed',!i);
+    b.innerHTML='<img src="img/face-'+id+'.jpg" alt="">'+name; b.onclick=()=>pick(id); $pick.appendChild(b)});
+  let who='dima', state='ready', y=0, vy=0, obs=[], speed=5, score=0, t=0, nextIn=60;
+  let best=0; try{best=+localStorage.getItem('khala-best')||0}catch(e){}
+  const $s=document.getElementById('score'), $b=document.getElementById('best'); $b.textContent=best;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function pick(n){who=n; for(const [k] of cast){const b=document.getElementById('pick-'+k); b.classList.toggle('on',k===n); b.setAttribute('aria-pressed',k===n)} if(state!=='run') draw()}
+  function reset(){y=0;vy=0;obs=[];speed=5;score=0;t=0;nextIn=50}
+  function jump(){ if(state!=='run'){reset();state='run';loop();return} if(y===0) vy=11.5 }
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+  addEventListener('keydown',e=>{ if((e.code==='Space'||e.code==='ArrowUp') && cv.getBoundingClientRect().top<innerHeight && cv.getBoundingClientRect().bottom>0){e.preventDefault();jump()} });
+  const kinds=[{k:'mandarin',w:26,h:26},{k:'mandarin2',w:50,h:26},{k:'skewer',w:16,h:44},{k:'cat',w:40,h:30}];
+  function spawn(){const o=kinds[Math.random()<.55?(Math.random()<.6?0:1):(Math.random()<.5?2:3)]; obs.push({...o,x:W+10})}
+  function mandarin(x,cy,r){ctx.fillStyle='#f28c1e';ctx.beginPath();ctx.arc(x,cy,r,0,7);ctx.fill();ctx.fillStyle='#3f8a3a';ctx.beginPath();ctx.ellipse(x+3,cy-r-1,6,3,-.5,0,7);ctx.fill()}
+  function drawObs(o){
+    if(o.k==='mandarin') mandarin(o.x+13,G-13,13);
+    else if(o.k==='mandarin2'){mandarin(o.x+12,G-13,12);mandarin(o.x+37,G-13,12)}
+    else if(o.k==='skewer'){ctx.strokeStyle=css('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(o.x+8,G);ctx.lineTo(o.x+8,G-46);ctx.stroke();ctx.fillStyle='#8b3a1e';for(let i=0;i<3;i++){ctx.fillRect(o.x+1,G-14-i*11,14,9)}}
+    else {ctx.fillStyle=css('--fg');ctx.beginPath();ctx.ellipse(o.x+22,G-11,18,11,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(o.x+6,G-20,8,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(o.x,G-25);ctx.lineTo(o.x+3,G-33);ctx.lineTo(o.x+7,G-27);ctx.moveTo(o.x+6,G-27);ctx.lineTo(o.x+10,G-34);ctx.lineTo(o.x+13,G-25);ctx.fill();ctx.fillStyle='#f6f6f6';ctx.beginPath();ctx.arc(o.x+4,G-21,1.6,0,7);ctx.arc(o.x+9,G-21,1.6,0,7);ctx.fill()}
+  }
+  function runner(){
+    const px=70, py=G-y, leg=state==='run'&&y===0?Math.sin(t/3)*7:4;
+    ctx.strokeStyle=css('--fg');ctx.lineWidth=4;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(px,py-34);ctx.lineTo(px,py-14);ctx.lineTo(px-leg,py);ctx.moveTo(px,py-14);ctx.lineTo(px+leg,py);
+    ctx.moveTo(px,py-28);ctx.lineTo(px-10,py-20+leg/2);ctx.moveTo(px,py-28);ctx.lineTo(px+10,py-20-leg/2);ctx.stroke();
+    const r=22, cy=py-34-r+4; ctx.save();ctx.beginPath();ctx.arc(px,cy,r,0,7);ctx.clip();
+    const im=faces[who]; if(im.complete&&im.naturalWidth) ctx.drawImage(im,px-r,cy-r,r*2,r*2); else {ctx.fillStyle=css('--ember');ctx.fill()}
+    ctx.restore();ctx.strokeStyle=css('--ember');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(px,cy,r,0,7);ctx.stroke();
+    return {x:px-12,y:py-34-2*r+4,w:24,h:34+2*r-4};
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=css('--line');ctx.fillRect(0,G,W,2);
+    for(let i=0;i<14;i++){const x=((i*53-t*speed*.6)%W+W)%W;ctx.fillRect(x,G+10+(i%3)*8,10+(i%4)*4,2)}
+    obs.forEach(drawObs); const hb=runner();
+    ctx.fillStyle=css('--fg');ctx.textAlign='center';ctx.font='600 18px Onest, system-ui, sans-serif';
+    if(state==='ready'){ctx.fillText('Нажми, чтобы бежать в Халу',W/2,60)}
+    if(state==='over'){ctx.fillText('Мандарин победил. Ещё раз?',W/2,56);ctx.font='400 14px Onest, system-ui, sans-serif';ctx.fillStyle=css('--muted');ctx.fillText('До бани осталось '+Math.max(0,1000-score)+' м',W/2,80)}
+    return hb;
+  }
+  function loop(){
+    if(state!=='run') return;
+    t++; score=Math.floor(t/4); speed=5+Math.min(6,t/600);
+    vy-=.6; y=Math.max(0,y+vy); if(y===0) vy=Math.max(0,vy);
+    if(--nextIn<=0){spawn(); nextIn=55+Math.random()*60-Math.min(30,t/120)}
+    obs.forEach(o=>o.x-=speed); obs=obs.filter(o=>o.x>-60);
+    const hb=draw();
+    for(const o of obs){ if(hb.x<o.x+o.w-4 && hb.x+hb.w>o.x+4 && hb.y+hb.h>G-o.h+4){state='over'; if(score>best){best=score; try{localStorage.setItem('khala-best',best)}catch(e){} $b.textContent=best} draw(); break} }
+    $s.textContent=score;
+    if(state==='run') requestAnimationFrame(loop);
+  }
+  draw();
+})();
+</script>
+</body></html>
