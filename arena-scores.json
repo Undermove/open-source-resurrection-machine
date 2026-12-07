@@ -1,11 +1,11 @@
 {
   "gemini-4-carbon-high": {
     "text": 1538.87,
-    "code": 1768.98
+    "code": 1759.24
   },
   "gemini-4-argon-high": {
     "text": 1527.67,
-    "code": 1682.06
+    "code": 1680.77
   },
   "gemini-4-neon-high": {
     "text": 1522.89
@@ -16,20 +16,20 @@
   },
   "claude-fable-5.1-max": {
     "text": 1511.77,
-    "code": 1741.81,
+    "code": 1742.03,
     "vision": 1320.8
   },
   "claude-opus-5-max": {
     "text": 1506.18,
-    "code": 1691.58
+    "code": 1691.59
   },
   "muse-wonder-max": {
     "text": 1503.66,
-    "code": 1645.94
+    "code": 1644.49
   },
   "claude-opus-5-high": {
     "text": 1502.19,
-    "code": 1656.45,
+    "code": 1656.37,
     "vision": 1316.98
   },
   "gemini-4-hydrogen-high": {
@@ -37,87 +37,87 @@
   },
   "claude-opus-4.6-high": {
     "text": 1501.53,
-    "code": 1546.35,
+    "code": 1546.53,
     "vision": 1315.13
   },
   "gemini-3.8-flash-high": {
     "text": 1500.88,
-    "code": 1584.31,
+    "code": 1584.12,
     "vision": 1315.65
   },
   "claude-opus-4.6": {
     "text": 1496.79,
-    "code": 1536.61,
+    "code": 1536.7,
     "vision": 1312.04
   },
   "muse-spark-1.3-max": {
     "text": 1492.9,
-    "code": 1652.32,
+    "code": 1651.16,
     "vision": 1305.0
   },
   "mimo-v2.6-pro": {
     "text": 1492.87,
-    "code": 1622.47,
+    "code": 1624.38,
     "vision": 1265.48
   },
   "claude-fable-5-high": {
     "text": 1491.76,
-    "code": 1625.83,
+    "code": 1624.91,
     "vision": 1325.7
   },
   "claude-opus-4.7-high": {
     "text": 1489.83,
-    "code": 1557.4,
+    "code": 1557.46,
     "vision": 1313.72
   },
   "gemini-3.7-flash-high": {
     "text": 1489.14,
-    "code": 1588.73,
+    "code": 1588.51,
     "vision": 1313.89
   },
   "qwen3.8-max": {
     "text": 1484.91,
-    "code": 1670.53,
+    "code": 1670.51,
     "vision": 1307.47
   },
   "muse-spark-1.2-xhigh": {
     "text": 1483.52,
-    "code": 1532.95,
+    "code": 1533.43,
     "vision": 1303.96
   },
   "claude-opus-4.7": {
     "text": 1483.37,
-    "code": 1555.58,
+    "code": 1555.51,
     "vision": 1317.62
   },
   "gemini-3.5-flash-high": {
     "text": 1482.81,
-    "code": 1499.91,
+    "code": 1499.72,
     "vision": 1307.16
   },
   "gemini-3.1-pro-preview": {
     "text": 1480.01,
-    "code": 1446.43,
+    "code": 1446.67,
     "vision": 1296.37
   },
   "gemini-3-pro": {
     "text": 1479.73,
-    "code": 1441.08,
+    "code": 1441.24,
     "vision": 1304.52
   },
   "gemini-3.6-flash-high": {
     "text": 1479.3,
-    "code": 1538.04,
+    "code": 1537.8,
     "vision": 1296.82
   },
   "muse-spark-1.1": {
     "text": 1479.18,
-    "code": 1541.35,
+    "code": 1541.61,
     "vision": 1290.87
   },
   "gemini-3.5-flash-medium": {
     "text": 1477.72,
-    "code": 1490.33,
+    "code": 1490.6,
     "vision": 1305.9
   },
   "claude-fable-5.2-max": {
@@ -126,14 +126,14 @@
   },
   "kimi-k3-max": {
     "text": 1474.78,
-    "code": 1658.44
+    "code": 1659.67
   },
   "qwen3.7-max-preview": {
     "text": 1474.75
   },
   "glm-5.3-max": {
     "text": 1474.57,
-    "code": 1623.02
+    "code": 1622.51
   },
   "muse-spark": {
     "text": 1474.42,
@@ -141,7 +141,7 @@
   },
   "glm-5.3-flash": {
     "text": 1471.74,
-    "code": 1611.05,
+    "code": 1612.54,
     "vision": 1296.37
   },
   "qwen3.5-max-preview": {
@@ -153,11 +153,11 @@
   },
   "glm-5.2-max": {
     "text": 1469.5,
-    "code": 1607.39
+    "code": 1607.7
   },
   "claude-sonnet-5.5-xhigh": {
     "text": 1469.36,
-    "code": 1772.64,
+    "code": 1772.23,
     "vision": 1285.42
   },
   "gpt-5.4-high": {
@@ -173,39 +173,38 @@
   },
   "gemini-3-flash": {
     "text": 1465.94,
-    "code": 1440.42,
+    "code": 1440.25,
     "vision": 1284.59
   },
   "mimo-v2.5-pro": {
     "text": 1463.93,
-    "code": 1479.27
+    "code": 1479.2
   },
   "deepseek-v4.1-flash-20260910-max": {
     "text": 1462.79,
-    "code": 1621.41,
     "vision": 1278.32
   },
   "glm-5.1": {
     "text": 1462.28,
-    "code": 1508.11
+    "code": 1508.14
   },
   "claude-opus-4.8-high": {
     "text": 1461.52,
-    "code": 1555.57,
+    "code": 1555.33,
     "vision": 1294.07
   },
   "kimi-k3.1-pro-max": {
     "text": 1458.93,
-    "code": 1682.89
+    "code": 1680.72
   },
   "gemini-2.5-pro": {
     "text": 1457.84,
-    "code": 1226.49,
+    "code": 1226.68,
     "vision": 1263.25
   },
   "claude-sonnet-4.6": {
     "text": 1457.72,
-    "code": 1521.97,
+    "code": 1522.19,
     "vision": 1282.61
   },
   "gpt-5.6-sol-xhigh": {
@@ -214,7 +213,7 @@
   },
   "kimi-k2.6": {
     "text": 1455.52,
-    "code": 1508.85,
+    "code": 1509.03,
     "vision": 1282.25
   },
   "qwen3.7-plus": {
@@ -223,21 +222,21 @@
   },
   "claude-opus-4.8": {
     "text": 1453.55,
-    "code": 1536.28,
+    "code": 1536.36,
     "vision": 1287.89
   },
   "gpt-5.4": {
     "text": 1452.3,
-    "code": 1399.89,
+    "code": 1399.05,
     "vision": 1291.52
   },
   "deepseek-v4-pro": {
     "text": 1451.35,
-    "code": 1448.46
+    "code": 1448.67
   },
   "grok-4.20-beta-reasoning-0309": {
     "text": 1451.3,
-    "code": 1376.34,
+    "code": 1376.54,
     "vision": 1262.78
   },
   "grok-4.20-multi-agent-beta-0309": {
@@ -246,11 +245,11 @@
   },
   "claude-opus-4.5-20251101": {
     "text": 1450.79,
-    "code": 1469.08
+    "code": 1468.72
   },
   "mimo-v2.6-flash": {
     "text": 1450.33,
-    "code": 1637.21,
+    "code": 1637.73,
     "vision": 1257.89
   },
   "gpt-5.6-terra-xhigh": {
@@ -266,24 +265,24 @@
   },
   "claude-opus-4.5-high-32k-20251101": {
     "text": 1448.21,
-    "code": 1493.71
+    "code": 1493.49
   },
   "grok-4.5": {
     "text": 1447.87,
-    "code": 1552.44,
+    "code": 1552.27,
     "vision": 1287.85
   },
   "qwen3.6-max-preview": {
     "text": 1446.35,
-    "code": 1481.25
+    "code": 1481.71
   },
   "glm-5": {
     "text": 1445.93,
-    "code": 1434.79
+    "code": 1435.03
   },
   "gpt-6.1-sol-max": {
     "text": 1445.73,
-    "code": 1744.73,
+    "code": 1747.02,
     "vision": 1283.32
   },
   "nvidia-nemotron-3-ultra-550b-a55b-nvfp4": {
@@ -291,11 +290,11 @@
   },
   "deepseek-v4-pro-preview-high": {
     "text": 1445.0,
-    "code": 1463.59
+    "code": 1463.71
   },
   "kimi-k2.5-thinking": {
     "text": 1444.7,
-    "code": 1436.3,
+    "code": 1436.54,
     "vision": 1269.32
   },
   "grok-4.20-beta-1": {
@@ -303,14 +302,14 @@
   },
   "deepseek-v4-pro-high-20260813": {
     "text": 1444.56,
-    "code": 1581.39
+    "code": 1581.24
   },
   "ernie-5.0-0110": {
     "text": 1444.17
   },
   "inkling": {
     "text": 1444.0,
-    "code": 1413.95
+    "code": 1414.2
   },
   "step-5-preview": {
     "text": 1443.8,
@@ -318,7 +317,7 @@
   },
   "gemma-4-31b": {
     "text": 1442.9,
-    "code": 1370.56,
+    "code": 1371.05,
     "vision": 1279.18
   },
   "ernie-5.0-preview-1203": {
@@ -330,33 +329,33 @@
   },
   "gemini-3-flash-minimal": {
     "text": 1442.35,
-    "code": 1384.36,
+    "code": 1384.55,
     "vision": 1265.71
   },
   "claude-sonnet-5-high": {
     "text": 1441.67,
-    "code": 1539.45,
+    "code": 1539.74,
     "vision": 1271.85
   },
   "gpt-6-astra-max": {
     "text": 1441.09,
-    "code": 1763.64,
+    "code": 1763.23,
     "vision": 1275.43
   },
   "hy3": {
     "text": 1440.25,
-    "code": 1506.33
+    "code": 1507.59
   },
   "glm-4.6": {
     "text": 1440.2,
-    "code": 1341.95
+    "code": 1341.99
   },
   "qwen3-max-preview": {
     "text": 1439.16
   },
   "claude-sonnet-4.5-20250929": {
     "text": 1438.48,
-    "code": 1384.72
+    "code": 1384.75
   },
   "gpt-5.2-chat-20260210": {
     "text": 1438.22,
@@ -364,45 +363,45 @@
   },
   "qwen3.8-27b": {
     "text": 1437.71,
-    "code": 1590.26,
+    "code": 1590.11,
     "vision": 1273.64
   },
   "qwen3.5-397b-a17b": {
     "text": 1437.6,
-    "code": 1399.94,
+    "code": 1400.18,
     "vision": 1262.04
   },
   "grok-4.1-thinking": {
     "text": 1436.72,
-    "code": 1215.98
+    "code": 1215.95
   },
   "mimo-v2-pro": {
     "text": 1436.35,
-    "code": 1434.82
+    "code": 1434.69
   },
   "grok-4.1": {
     "text": 1436.28
   },
   "qwen3.6-plus": {
     "text": 1436.13,
-    "code": 1461.86
+    "code": 1462.08
   },
   "glm-4.7": {
     "text": 1435.39,
-    "code": 1436.02
+    "code": 1435.82
   },
   "gemini-3.5-flash-lite": {
     "text": 1434.97,
-    "code": 1434.45,
+    "code": 1434.37,
     "vision": 1267.98
   },
   "claude-sonnet-4.5-high-32k-20250929": {
     "text": 1434.21,
-    "code": 1393.84
+    "code": 1393.83
   },
   "gemma-4-26b-a4b": {
     "text": 1434.18,
-    "code": 1357.62,
+    "code": 1357.84,
     "vision": 1259.1
   },
   "deepseek-v4-flash": {
@@ -417,7 +416,7 @@
   },
   "grok-4.6-high": {
     "text": 1430.1,
-    "code": 1618.07,
+    "code": 1618.66,
     "vision": 1264.3
   },
   "ernie-5.0-preview-1022": {
@@ -425,7 +424,7 @@
   },
   "mistral-large-3": {
     "text": 1428.7,
-    "code": 1232.63,
+    "code": 1232.96,
     "vision": 1221.49
   },
   "chatgpt-4o-latest-20250326": {
@@ -437,12 +436,12 @@
   },
   "mimo-v2.5": {
     "text": 1427.63,
-    "code": 1437.82,
+    "code": 1438.02,
     "vision": 1247.17
   },
   "minimax-m3": {
     "text": 1426.25,
-    "code": 1484.2,
+    "code": 1483.92,
     "vision": 1248.44
   },
   "longcat-flash-chat-exp-2602": {
@@ -450,7 +449,7 @@
   },
   "gpt-6.1-terra-max": {
     "text": 1426.02,
-    "code": 1686.26,
+    "code": 1690.5,
     "vision": 1249.35
   },
   "grok-3-preview-02-24": {
@@ -461,11 +460,11 @@
   },
   "deepseek-v4-flash-preview-high": {
     "text": 1424.81,
-    "code": 1430.97
+    "code": 1431.05
   },
   "deepseek-v3.2": {
     "text": 1424.54,
-    "code": 1325.64
+    "code": 1325.46
   },
   "mistral-medium-3.1-2508": {
     "text": 1424.5,
@@ -473,7 +472,7 @@
   },
   "beam-1.0-501b-a23b": {
     "text": 1423.68,
-    "code": 1437.34
+    "code": 1437.19
   },
   "mimo-v2-omni": {
     "text": 1422.61,
@@ -484,26 +483,26 @@
   },
   "deepseek-v3.2-exp": {
     "text": 1422.37,
-    "code": 1271.31
+    "code": 1271.7
   },
   "gpt-5.1": {
     "text": 1422.22,
-    "code": 1342.21,
+    "code": 1342.25,
     "vision": 1235.02
   },
   "mistral-medium-3.5": {
     "text": 1420.73,
-    "code": 1263.21,
+    "code": 1262.95,
     "vision": 1222.08
   },
   "kimi-k2.5-instant": {
     "text": 1420.39,
-    "code": 1405.76,
+    "code": 1405.16,
     "vision": 1253.15
   },
   "deepseek-v3.2-thinking": {
     "text": 1420.24,
-    "code": 1362.77
+    "code": 1362.44
   },
   "qwen3-vl-235b-a22b-instruct": {
     "text": 1420.07,
@@ -530,14 +529,14 @@
   },
   "claude-opus-4.1-20250805": {
     "text": 1418.48,
-    "code": 1390.2
+    "code": 1390.49
   },
   "deepseek-v3.1-terminus": {
     "text": 1417.66
   },
   "qwen3.5-122b-a10b": {
     "text": 1417.65,
-    "code": 1360.35,
+    "code": 1360.4,
     "vision": 1243.86
   },
   "gpt-4.5-preview-2025-02-27": {
@@ -560,7 +559,7 @@
   },
   "gemini-3.1-flash-lite-preview": {
     "text": 1416.12,
-    "code": 1255.83,
+    "code": 1255.85,
     "vision": 1239.89
   },
   "qwen3-235b-a22b-thinking-2507": {
@@ -575,33 +574,33 @@
   },
   "inkling-small": {
     "text": 1413.96,
-    "code": 1407.48,
+    "code": 1407.81,
     "vision": 1236.14
   },
   "mistral-large-4": {
     "text": 1413.67,
-    "code": 1572.39,
+    "code": 1569.91,
     "vision": 1245.41
   },
   "gpt-6.2-sol-max": {
     "text": 1413.66,
-    "code": 1754.82
+    "code": 1752.34
   },
   "gpt-6.2-astra-max": {
     "text": 1413.33,
-    "code": 1760.67
+    "code": 1771.28
   },
   "qwen3-max-2025-09-23": {
     "text": 1412.77
   },
   "gpt-5.2": {
     "text": 1411.93,
-    "code": 1418.95,
+    "code": 1419.04,
     "vision": 1228.41
   },
   "gpt-5.4-mini-high": {
     "text": 1411.57,
-    "code": 1398.09,
+    "code": 1398.1,
     "vision": 1244.63
   },
   "grok-4-0709": {
@@ -610,7 +609,7 @@
   },
   "mimo-v2-flash-non-thinking": {
     "text": 1411.19,
-    "code": 1331.71
+    "code": 1331.33
   },
   "o3-2025-04-16": {
     "text": 1409.73,
@@ -618,17 +617,17 @@
   },
   "qwen3.5-27b": {
     "text": 1408.85,
-    "code": 1357.14,
+    "code": 1357.35,
     "vision": 1239.19
   },
   "grok-4.1-fast-reasoning": {
     "text": 1408.34,
-    "code": 1241.63,
+    "code": 1241.62,
     "vision": 1201.47
   },
   "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4": {
     "text": 1407.46,
-    "code": 1400.04,
+    "code": 1402.24,
     "vision": 1211.59
   },
   "grok-4-fast-non-reasoning": {
@@ -648,7 +647,7 @@
   },
   "minimax-m2.7": {
     "text": 1404.6,
-    "code": 1397.91
+    "code": 1398.38
   },
   "gpt-5-chat": {
     "text": 1403.45,
@@ -656,7 +655,7 @@
   },
   "inkling-2-small": {
     "text": 1402.83,
-    "code": 1642.13,
+    "code": 1639.91,
     "vision": 1239.05
   },
   "step-3.5-flash": {
@@ -664,7 +663,7 @@
   },
   "hy3-preview": {
     "text": 1401.56,
-    "code": 1358.84
+    "code": 1358.51
   },
   "hunyuan-t1-20250711": {
     "text": 1400.76
@@ -675,41 +674,41 @@
   },
   "grok-4.7-xhigh": {
     "text": 1400.55,
-    "code": 1639.03,
+    "code": 1640.66,
     "vision": 1230.32
   },
   "grok-4-fast-reasoning": {
     "text": 1399.56,
-    "code": 1158.46
+    "code": 1158.22
   },
   "gpt-6-sol-max": {
     "text": 1397.93,
-    "code": 1674.53,
+    "code": 1673.98,
     "vision": 1232.1
   },
   "claude-haiku-5.5-high": {
     "text": 1397.83,
-    "code": 1594.69
+    "code": 1593.41
   },
   "qwen3.5-flash": {
     "text": 1397.23,
-    "code": 1243.49
+    "code": 1243.13
   },
   "grok-4.3": {
     "text": 1396.83,
-    "code": 1357.43,
+    "code": 1357.53,
     "vision": 1227.95
   },
   "claude-haiku-4.5-20251001": {
     "text": 1396.54,
-    "code": 1330.11
+    "code": 1329.93
   },
   "amazon-nova-experimental-chat-26-01-10": {
     "text": 1394.87
   },
   "mimo-v2-flash-thinking": {
     "text": 1394.84,
-    "code": 1290.93
+    "code": 1290.82
   },
   "qwen3.5-35b-a3b": {
     "text": 1394.76,
@@ -723,23 +722,23 @@
   },
   "minimax-m2.1-preview": {
     "text": 1391.85,
-    "code": 1383.99
+    "code": 1383.98
   },
   "gpt-6-luna-max": {
     "text": 1390.58,
-    "code": 1578.7,
+    "code": 1577.62,
     "vision": 1210.91
   },
   "muse-glimmer": {
     "text": 1389.06,
-    "code": 1352.97
+    "code": 1352.6
   },
   "gpt-5.3-chat": {
     "text": 1389.04
   },
   "solar-pro-4": {
     "text": 1388.33,
-    "code": 1369.28
+    "code": 1369.1
   },
   "qwen3-30b-a3b-instruct-2507": {
     "text": 1383.7
@@ -837,7 +836,7 @@
   },
   "minimax-m2.5": {
     "text": 1359.33,
-    "code": 1385.81
+    "code": 1386.01
   },
   "gemma-3-27b-it": {
     "text": 1357.77,
@@ -848,11 +847,11 @@
   },
   "qwen3-coder-480b-a35b-instruct": {
     "text": 1356.45,
-    "code": 1274.46
+    "code": 1274.66
   },
   "mercury-2": {
     "text": 1354.78,
-    "code": 1169.57
+    "code": 1169.83
   },
   "gemini-2.0-flash-001": {
     "text": 1354.13,
@@ -881,7 +880,7 @@
   },
   "inkling-2-mini": {
     "text": 1343.68,
-    "code": 1559.79,
+    "code": 1560.01,
     "vision": 1181.2
   },
   "minimax-m1": {
@@ -893,11 +892,11 @@
   },
   "trinity-large-thinking": {
     "text": 1340.15,
-    "code": 1236.93
+    "code": 1237.36
   },
   "minimax-m2": {
     "text": 1340.13,
-    "code": 1298.96
+    "code": 1298.84
   },
   "qwen3-32b": {
     "text": 1340.04
@@ -1035,7 +1034,7 @@
   },
   "granite-4.1-8b": {
     "text": 1291.18,
-    "code": 1192.76
+    "code": 1193.76
   },
   "gemma-3-4b-it": {
     "text": 1290.76
@@ -1540,135 +1539,147 @@
   "llama-13b": {
     "text": 833.5
   },
-  "claude-fable-5.2-xhigh": {
-    "code": 1821.65
-  },
   "claude-opus-5.5-max": {
-    "code": 1820.35
+    "code": 1817.94
+  },
+  "claude-fable-5.2-xhigh": {
+    "code": 1817.94
   },
   "gemini-4-neon-xhigh": {
-    "code": 1765.27
+    "code": 1758.57
   },
   "qwen4-max-xhigh": {
-    "code": 1752.14
+    "code": 1748.87
   },
   "muse-wonder-full-max": {
     "code": 1723.51
   },
   "claude-sonnet-5.5-high": {
-    "code": 1715.42
+    "code": 1713.24
   },
   "gemini-4-hydrogen-xhigh": {
-    "code": 1701.42
+    "code": 1700.69
+  },
+  "glm-5.4-max": {
+    "code": 1691.07
   },
   "qwen3.8-max-0902": {
-    "code": 1672.87
+    "code": 1669.97
   },
   "deepseek-v4.1-flash-20261017-max": {
-    "code": 1658.55
+    "code": 1660.37
   },
   "hy4": {
-    "code": 1650.09
+    "code": 1656.97
   },
   "hy4-preview": {
-    "code": 1631.34
+    "code": 1631.28
   },
   "qwen3.8-flash-next": {
-    "code": 1625.84
+    "code": 1625.17
   },
   "muse-spark-1.3-xhigh": {
-    "code": 1619.68,
+    "code": 1619.42,
     "vision": 1302.62
   },
+  "ergo": {
+    "code": 1617.1
+  },
   "gpt-5.6-sol-xhigh-codex-harness": {
-    "code": 1615.76
+    "code": 1615.79
+  },
+  "ernie-5.5-flash-preview": {
+    "code": 1612.97
   },
   "u2-flash": {
-    "code": 1609.46
+    "code": 1605.98
   },
   "muse-ember-max": {
-    "code": 1607.48
-  },
-  "deepseek-v4-flash-high": {
-    "code": 1582.01
+    "code": 1584.46
   },
   "minimax-m3.1-flash": {
-    "code": 1581.63
+    "code": 1584.44
+  },
+  "deepseek-v4-flash-high": {
+    "code": 1582.13
   },
   "step-5-preview-high": {
-    "code": 1570.2
+    "code": 1571.64
+  },
+  "qwen4-35b-a3b": {
+    "code": 1563.21
   },
   "muse-spark-open-max": {
-    "code": 1526.97
+    "code": 1522.1
   },
   "gpt-5.6-terra-xhigh-codex-harness": {
-    "code": 1520.45
+    "code": 1520.43
   },
   "gpt-5.6-luna-xhigh-codex-harness": {
-    "code": 1519.17
+    "code": 1519.54
   },
   "seed2.1-pro-preview": {
-    "code": 1517.96
+    "code": 1517.63
   },
   "qwen3.7-max-20260517": {
-    "code": 1515.86
+    "code": 1515.73
   },
   "gpt-5.5-xhigh-codex-harness": {
-    "code": 1512.56
+    "code": 1512.36
   },
   "gpt-5.5-high-codex-harness": {
-    "code": 1487.15
+    "code": 1486.76
   },
   "spark-x2.6": {
-    "code": 1485.05
+    "code": 1486.59
   },
   "kimi-k2.7-code": {
-    "code": 1474.96
+    "code": 1474.82
   },
   "gpt-5.4-high-codex-harness": {
-    "code": 1461.55
+    "code": 1461.63
   },
   "gpt-5.5-codex-harness": {
-    "code": 1455.8
+    "code": 1455.46
   },
   "gpt-5.4-medium-codex-harness": {
-    "code": 1441.76
+    "code": 1442.14
   },
   "gpt-5-medium": {
-    "code": 1417.59
+    "code": 1417.44
   },
   "gpt-5.3-codex-codex-harness": {
-    "code": 1370.99
+    "code": 1370.92
   },
   "gpt-5.1-medium": {
-    "code": 1397.42
+    "code": 1397.24
   },
   "laguna-m.1": {
-    "code": 1349.9
+    "code": 1350.57
   },
   "gpt-5.2-codex": {
-    "code": 1338.75
+    "code": 1338.95
   },
   "gpt-5.1-codex": {
-    "code": 1338.25
+    "code": 1338.26
   },
   "laguna-xs.2": {
-    "code": 1304.05
+    "code": 1303.02
   },
   "kat-coder-pro-v1": {
-    "code": 1257.36
+    "code": 1256.95
   },
   "gpt-5.1-codex-mini": {
-    "code": 1243.49
+    "code": 1243.83
   },
   "devstral-2": {
-    "code": 1195.52
+    "code": 1195.23
   },
   "grok-code-fast-1": {
-    "code": 1165.78
+    "code": 1165.76
   },
   "devstral-medium-2507": {
-    "code": 1071.92
+    "code": 1071.97
   },
   "ernie-5.0-preview-1220": {
     "vision": 1248.01
@@ -1752,7 +1763,7 @@
     "vision": 811.68
   },
   "_meta": {
-    "fetched": "2026-11-30T18:41:33.778818+00:00",
+    "fetched": "2026-12-07T18:45:48.177538+00:00",
     "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "categories": [
       "text",
