@@ -1,860 +1,874 @@
 {
+  "gpt-6.3-astra-max": {
+    "text": 1545.25,
+    "code": 1942.36
+  },
   "gemini-4-carbon-high": {
-    "text": 1538.87,
-    "code": 1759.15
+    "text": 1537.35,
+    "code": 1757.1
   },
   "gemini-4-argon-high": {
-    "text": 1527.67,
-    "code": 1684.96
+    "text": 1530.9,
+    "code": 1683.81
   },
-  "gemini-4-neon-high": {
-    "text": 1522.89
+  "gemini-4-neon-xhigh": {
+    "text": 1523.51,
+    "code": 1759.12
   },
   "claude-opus-5.5-high": {
-    "text": 1514.12,
+    "text": 1510.75,
     "vision": 1320.73
   },
   "claude-fable-5.1-max": {
-    "text": 1511.77,
-    "code": 1742.77,
+    "text": 1510.67,
+    "code": 1743.18,
     "vision": 1320.8
   },
   "claude-opus-5-max": {
-    "text": 1506.18,
-    "code": 1692.1
+    "text": 1506.29,
+    "code": 1692.08
+  },
+  "gemini-4-hydrogen-xhigh": {
+    "text": 1505.99,
+    "code": 1698.47
   },
   "muse-wonder-max": {
-    "text": 1503.66,
-    "code": 1642.03
+    "text": 1504.82,
+    "code": 1642.54
+  },
+  "gemini-helium-xhigh": {
+    "text": 1502.77,
+    "code": 1755.2
   },
   "claude-opus-5-high": {
-    "text": 1502.19,
-    "code": 1656.68,
+    "text": 1502.14,
+    "code": 1656.93,
     "vision": 1316.98
   },
-  "gemini-4-hydrogen-high": {
-    "text": 1502.15
-  },
   "claude-opus-4.6-high": {
-    "text": 1501.53,
-    "code": 1546.67,
+    "text": 1501.59,
+    "code": 1546.39,
     "vision": 1315.13
   },
   "gemini-3.8-flash-high": {
-    "text": 1500.88,
-    "code": 1584.77,
+    "text": 1499.13,
+    "code": 1583.71,
     "vision": 1315.65
   },
   "claude-opus-4.6": {
-    "text": 1496.79,
-    "code": 1536.82,
+    "text": 1496.66,
+    "code": 1536.72,
     "vision": 1312.04
   },
   "muse-spark-1.3-max": {
-    "text": 1492.9,
-    "code": 1651.63,
+    "text": 1492.37,
+    "code": 1651.35,
     "vision": 1305.0
   },
   "mimo-v2.6-pro": {
-    "text": 1492.87,
-    "code": 1626.3,
+    "text": 1491.75,
+    "code": 1625.65,
     "vision": 1265.48
   },
   "claude-fable-5-high": {
-    "text": 1491.76,
-    "code": 1625.45,
+    "text": 1491.55,
+    "code": 1625.51,
     "vision": 1325.7
   },
   "claude-opus-4.7-high": {
-    "text": 1489.83,
-    "code": 1557.77,
+    "text": 1489.93,
+    "code": 1557.66,
     "vision": 1313.72
   },
   "gemini-3.7-flash-high": {
-    "text": 1489.14,
-    "code": 1589.18,
+    "text": 1489.69,
+    "code": 1589.12,
     "vision": 1313.89
   },
   "qwen3.8-max": {
-    "text": 1484.91,
-    "code": 1671.1,
+    "text": 1486.3,
+    "code": 1671.17,
     "vision": 1307.47
   },
   "muse-spark-1.2-xhigh": {
-    "text": 1483.52,
-    "code": 1533.77,
+    "text": 1484.55,
+    "code": 1533.72,
     "vision": 1303.96
   },
   "claude-opus-4.7": {
-    "text": 1483.37,
-    "code": 1555.61,
+    "text": 1483.34,
+    "code": 1555.71,
     "vision": 1317.62
   },
   "gemini-3.5-flash-high": {
-    "text": 1482.81,
-    "code": 1499.91,
+    "text": 1483.02,
+    "code": 1499.78,
     "vision": 1307.16
   },
+  "claude-fable-5.2-max": {
+    "text": 1480.95,
+    "vision": 1309.7
+  },
   "gemini-3.1-pro-preview": {
-    "text": 1480.01,
-    "code": 1446.96,
+    "text": 1480.18,
+    "code": 1446.75,
     "vision": 1296.37
   },
   "gemini-3-pro": {
-    "text": 1479.73,
-    "code": 1441.39,
+    "text": 1479.76,
+    "code": 1441.35,
     "vision": 1304.52
   },
-  "gemini-3.6-flash-high": {
-    "text": 1479.3,
-    "code": 1537.64,
-    "vision": 1296.82
-  },
   "muse-spark-1.1": {
-    "text": 1479.18,
-    "code": 1541.44,
+    "text": 1479.44,
+    "code": 1541.24,
     "vision": 1290.87
   },
+  "gemini-3.6-flash-high": {
+    "text": 1479.27,
+    "code": 1537.86,
+    "vision": 1296.82
+  },
   "gemini-3.5-flash-medium": {
-    "text": 1477.72,
-    "code": 1490.71,
+    "text": 1477.95,
+    "code": 1490.74,
     "vision": 1305.9
   },
-  "claude-fable-5.2-max": {
-    "text": 1477.22,
-    "vision": 1309.7
+  "glm-5.3-max": {
+    "text": 1476.07,
+    "code": 1621.48
   },
   "kimi-k3-max": {
-    "text": 1474.78,
-    "code": 1659.8
-  },
-  "qwen3.7-max-preview": {
-    "text": 1474.75
-  },
-  "glm-5.3-max": {
-    "text": 1474.57,
-    "code": 1621.51
+    "text": 1475.17,
+    "code": 1659.64
   },
   "muse-spark": {
-    "text": 1474.42,
+    "text": 1474.96,
     "vision": 1305.73
   },
-  "glm-5.3-flash": {
-    "text": 1471.74,
-    "code": 1613.4,
-    "vision": 1296.37
+  "qwen3.7-max-preview": {
+    "text": 1474.58
   },
   "qwen3.5-max-preview": {
-    "text": 1471.04
+    "text": 1471.18
   },
   "gpt-5.5-high": {
-    "text": 1470.98,
+    "text": 1471.17,
     "vision": 1295.06
   },
-  "glm-5.2-max": {
-    "text": 1469.5,
-    "code": 1607.84
-  },
   "claude-sonnet-5.5-xhigh": {
-    "text": 1469.36,
-    "code": 1770.99,
+    "text": 1469.59,
+    "code": 1771.09,
     "vision": 1285.42
   },
+  "glm-5.2-max": {
+    "text": 1469.38,
+    "code": 1608.05
+  },
+  "glm-5.3-flash": {
+    "text": 1469.37,
+    "code": 1612.11,
+    "vision": 1296.37
+  },
   "gpt-5.4-high": {
-    "text": 1468.83,
+    "text": 1468.96,
     "vision": 1300.63
   },
   "ernie-5.1": {
-    "text": 1468.05
+    "text": 1467.63
   },
   "gpt-5.5": {
-    "text": 1466.23,
+    "text": 1466.34,
     "vision": 1296.04
   },
   "gemini-3-flash": {
-    "text": 1465.94,
-    "code": 1440.49,
+    "text": 1466.1,
+    "code": 1440.43,
     "vision": 1284.59
   },
-  "mimo-v2.5-pro": {
-    "text": 1463.93,
-    "code": 1479.58
+  "muse-ember-1.0-max": {
+    "text": 1464.84,
+    "code": 1582.48
   },
-  "deepseek-v4.1-flash-20260910-max": {
-    "text": 1462.79,
-    "vision": 1278.32
+  "mimo-v2.5-pro": {
+    "text": 1463.82,
+    "code": 1479.55
   },
   "glm-5.1": {
-    "text": 1462.28,
-    "code": 1508.53
+    "text": 1462.5,
+    "code": 1508.57
   },
   "claude-opus-4.8-high": {
-    "text": 1461.52,
-    "code": 1555.96,
+    "text": 1461.68,
+    "code": 1555.93,
     "vision": 1294.07
   },
   "kimi-k3.1-pro-max": {
-    "text": 1458.93,
-    "code": 1682.33
-  },
-  "gemini-2.5-pro": {
-    "text": 1457.84,
-    "code": 1227.05,
-    "vision": 1263.25
+    "text": 1460.8,
+    "code": 1681.71
   },
   "claude-sonnet-4.6": {
-    "text": 1457.72,
-    "code": 1522.16,
+    "text": 1458.06,
+    "code": 1522.14,
     "vision": 1282.61
   },
+  "gemini-2.5-pro": {
+    "text": 1457.83,
+    "code": 1226.95,
+    "vision": 1263.25
+  },
   "gpt-5.6-sol-xhigh": {
-    "text": 1457.4,
+    "text": 1457.43,
     "vision": 1281.73
   },
   "kimi-k2.6": {
-    "text": 1455.52,
-    "code": 1508.87,
+    "text": 1455.84,
+    "code": 1509.0,
     "vision": 1282.25
   },
   "qwen3.7-plus": {
-    "text": 1454.37,
+    "text": 1453.96,
     "vision": 1276.87
   },
   "claude-opus-4.8": {
-    "text": 1453.55,
-    "code": 1536.51,
+    "text": 1453.35,
+    "code": 1536.64,
     "vision": 1287.89
   },
   "gpt-5.4": {
-    "text": 1452.3,
-    "code": 1399.02,
+    "text": 1452.49,
+    "code": 1398.72,
     "vision": 1291.52
   },
   "deepseek-v4-pro": {
-    "text": 1451.35,
-    "code": 1448.85
+    "text": 1451.85,
+    "code": 1448.7
   },
   "grok-4.20-beta-reasoning-0309": {
-    "text": 1451.3,
-    "code": 1376.67,
+    "text": 1451.52,
+    "code": 1376.58,
     "vision": 1262.78
   },
   "grok-4.20-multi-agent-beta-0309": {
-    "text": 1451.04,
+    "text": 1451.39,
     "vision": 1259.55
+  },
+  "mimo-v2.6-flash": {
+    "text": 1450.99,
+    "code": 1635.93,
+    "vision": 1257.89
   },
   "claude-opus-4.5-20251101": {
     "text": 1450.79,
-    "code": 1468.98
-  },
-  "mimo-v2.6-flash": {
-    "text": 1450.33,
-    "code": 1635.74,
-    "vision": 1257.89
-  },
-  "gpt-5.6-terra-xhigh": {
-    "text": 1448.92,
-    "vision": 1269.25
+    "code": 1468.82
   },
   "amazon-nova-experimental-chat-26-02-10": {
-    "text": 1448.77
+    "text": 1449.02
+  },
+  "gpt-5.6-terra-xhigh": {
+    "text": 1448.93,
+    "vision": 1269.25
   },
   "dola-seed-2.0-pro": {
-    "text": 1448.67,
+    "text": 1448.79,
     "vision": 1273.85
   },
   "claude-opus-4.5-high-32k-20251101": {
-    "text": 1448.21,
-    "code": 1493.62
+    "text": 1448.23,
+    "code": 1493.88
   },
   "grok-4.5": {
-    "text": 1447.87,
-    "code": 1552.93,
+    "text": 1447.76,
+    "code": 1552.6,
     "vision": 1287.85
   },
   "qwen3.6-max-preview": {
-    "text": 1446.35,
-    "code": 1481.99
+    "text": 1446.69,
+    "code": 1481.72
   },
   "glm-5": {
-    "text": 1445.93,
-    "code": 1435.25
+    "text": 1446.07,
+    "code": 1435.13
   },
   "gpt-6.1-sol-max": {
-    "text": 1445.73,
-    "code": 1749.1,
+    "text": 1445.99,
+    "code": 1750.74,
     "vision": 1283.32
   },
   "nvidia-nemotron-3-ultra-550b-a55b-nvfp4": {
-    "text": 1445.58
+    "text": 1445.86
+  },
+  "minimax-m4": {
+    "text": 1445.78,
+    "code": 1732.39
   },
   "deepseek-v4-pro-preview-high": {
-    "text": 1445.0,
-    "code": 1463.81
-  },
-  "kimi-k2.5-thinking": {
-    "text": 1444.7,
-    "code": 1436.57,
-    "vision": 1269.32
-  },
-  "grok-4.20-beta-1": {
-    "text": 1444.63
+    "text": 1444.9,
+    "code": 1463.76
   },
   "deepseek-v4-pro-high-20260813": {
-    "text": 1444.56,
-    "code": 1581.65
+    "text": 1444.75,
+    "code": 1581.64
+  },
+  "grok-4.20-beta-1": {
+    "text": 1444.65
+  },
+  "kimi-k2.5-thinking": {
+    "text": 1444.65,
+    "code": 1436.27,
+    "vision": 1269.32
   },
   "ernie-5.0-0110": {
-    "text": 1444.17
+    "text": 1444.18
   },
-  "inkling": {
-    "text": 1444.0,
-    "code": 1414.37
-  },
-  "step-5-preview": {
-    "text": 1443.8,
-    "vision": 1264.48
+  "gpt-6-astra-max": {
+    "text": 1443.58,
+    "code": 1766.13,
+    "vision": 1275.43
   },
   "gemma-4-31b": {
-    "text": 1442.9,
-    "code": 1371.21,
+    "text": 1443.21,
+    "code": 1371.02,
     "vision": 1279.18
   },
+  "inkling": {
+    "text": 1442.85,
+    "code": 1414.38
+  },
+  "step-5-preview": {
+    "text": 1442.56,
+    "vision": 1264.48
+  },
   "ernie-5.0-preview-1203": {
-    "text": 1442.61
+    "text": 1442.56
   },
   "gpt-5.1-high": {
-    "text": 1442.47,
+    "text": 1442.51,
     "vision": 1248.96
   },
   "gemini-3-flash-minimal": {
-    "text": 1442.35,
-    "code": 1384.87,
+    "text": 1442.47,
+    "code": 1384.82,
     "vision": 1265.71
   },
   "claude-sonnet-5-high": {
-    "text": 1441.67,
-    "code": 1540.3,
+    "text": 1441.96,
+    "code": 1540.14,
     "vision": 1271.85
   },
-  "gpt-6-astra-max": {
-    "text": 1441.09,
-    "code": 1765.23,
-    "vision": 1275.43
-  },
-  "hy3": {
-    "text": 1440.25,
-    "code": 1506.86
-  },
-  "glm-4.6": {
-    "text": 1440.2,
-    "code": 1342.16
-  },
-  "qwen3-max-preview": {
-    "text": 1439.16
-  },
-  "claude-sonnet-4.5-20250929": {
-    "text": 1438.48,
-    "code": 1384.85
-  },
-  "gpt-5.2-chat-20260210": {
-    "text": 1438.22,
-    "vision": 1267.74
-  },
   "qwen3.8-27b": {
-    "text": 1437.71,
-    "code": 1590.76,
+    "text": 1437.79,
+    "code": 1590.78,
     "vision": 1273.64
   },
+  "hy3": {
+    "text": 1441.85,
+    "code": 1506.88
+  },
+  "glm-4.6": {
+    "text": 1440.17,
+    "code": 1341.91
+  },
+  "qwen3-max-preview": {
+    "text": 1438.99
+  },
+  "claude-sonnet-4.5-20250929": {
+    "text": 1438.36,
+    "code": 1385.05
+  },
+  "gpt-5.2-chat-20260210": {
+    "text": 1438.23,
+    "vision": 1267.74
+  },
   "qwen3.5-397b-a17b": {
-    "text": 1437.6,
-    "code": 1400.17,
+    "text": 1437.51,
+    "code": 1400.18,
     "vision": 1262.04
   },
   "grok-4.1-thinking": {
-    "text": 1436.72,
-    "code": 1216.1
-  },
-  "mimo-v2-pro": {
-    "text": 1436.35,
-    "code": 1434.63
+    "text": 1436.7,
+    "code": 1216.07
   },
   "grok-4.1": {
-    "text": 1436.28
+    "text": 1436.38
+  },
+  "mimo-v2-pro": {
+    "text": 1436.34,
+    "code": 1434.55
   },
   "qwen3.6-plus": {
-    "text": 1436.13,
-    "code": 1462.21
+    "text": 1436.32,
+    "code": 1462.26
   },
   "glm-4.7": {
-    "text": 1435.39,
-    "code": 1435.88
+    "text": 1435.72,
+    "code": 1435.79
   },
   "gemini-3.5-flash-lite": {
-    "text": 1434.97,
-    "code": 1433.64,
+    "text": 1435.06,
+    "code": 1434.81,
     "vision": 1267.98
   },
-  "claude-sonnet-4.5-high-32k-20250929": {
-    "text": 1434.21,
-    "code": 1393.8
-  },
   "gemma-4-26b-a4b": {
-    "text": 1434.18,
-    "code": 1357.95,
+    "text": 1434.58,
+    "code": 1357.59,
     "vision": 1259.1
   },
+  "claude-sonnet-4.5-high-32k-20250929": {
+    "text": 1434.23,
+    "code": 1393.72
+  },
   "deepseek-v4-flash": {
-    "text": 1431.81
+    "text": 1431.78
   },
   "gpt-5.6-luna-xhigh": {
-    "text": 1430.86,
+    "text": 1431.15,
     "vision": 1255.9
   },
   "glm-4.5": {
     "text": 1430.25
   },
   "grok-4.6-high": {
-    "text": 1430.1,
-    "code": 1618.6,
+    "text": 1429.96,
+    "code": 1618.72,
     "vision": 1264.3
   },
   "ernie-5.0-preview-1022": {
-    "text": 1429.6
+    "text": 1429.66
   },
   "mistral-large-3": {
-    "text": 1428.7,
-    "code": 1233.07,
+    "text": 1428.66,
+    "code": 1233.42,
     "vision": 1221.49
   },
   "chatgpt-4o-latest-20250326": {
-    "text": 1428.43,
+    "text": 1428.5,
     "vision": 1243.21
   },
-  "deepseek-r1-0528": {
-    "text": 1427.69
-  },
   "mimo-v2.5": {
-    "text": 1427.63,
-    "code": 1438.15,
+    "text": 1428.17,
+    "code": 1438.19,
     "vision": 1247.17
   },
-  "minimax-m3": {
-    "text": 1426.25,
-    "code": 1484.25,
-    "vision": 1248.44
+  "deepseek-r1-0528": {
+    "text": 1427.71
   },
   "longcat-flash-chat-exp-2602": {
-    "text": 1426.04
-  },
-  "gpt-6.1-terra-max": {
-    "text": 1426.02,
-    "code": 1692.31,
-    "vision": 1249.35
+    "text": 1426.31
   },
   "grok-3-preview-02-24": {
-    "text": 1425.55
+    "text": 1425.57
+  },
+  "gpt-6.1-terra-max": {
+    "text": 1425.24,
+    "code": 1691.67,
+    "vision": 1249.35
   },
   "deepseek-v3.2-exp-thinking": {
-    "text": 1424.86
+    "text": 1425.14
   },
   "deepseek-v4-flash-preview-high": {
-    "text": 1424.81,
-    "code": 1431.17
+    "text": 1424.8,
+    "code": 1430.9
+  },
+  "minimax-m3": {
+    "text": 1424.74,
+    "code": 1484.06,
+    "vision": 1248.44
   },
   "deepseek-v3.2": {
-    "text": 1424.54,
-    "code": 1325.65
+    "text": 1424.74,
+    "code": 1325.79
   },
   "mistral-medium-3.1-2508": {
     "text": 1424.5,
     "vision": 1172.38
   },
   "beam-1.0-501b-a23b": {
-    "text": 1423.68,
-    "code": 1438.02
+    "text": 1422.68,
+    "code": 1437.86
   },
   "mimo-v2-omni": {
-    "text": 1422.61,
+    "text": 1422.58,
     "vision": 1227.83
   },
   "longcat-flash-chat": {
-    "text": 1422.5
-  },
-  "deepseek-v3.2-exp": {
-    "text": 1422.37,
-    "code": 1271.85
+    "text": 1422.43
   },
   "gpt-5.1": {
-    "text": 1422.22,
-    "code": 1342.49,
+    "text": 1422.33,
+    "code": 1342.54,
     "vision": 1235.02
   },
+  "deepseek-v3.2-exp": {
+    "text": 1422.13,
+    "code": 1271.83
+  },
   "mistral-medium-3.5": {
-    "text": 1420.73,
-    "code": 1263.11,
+    "text": 1420.71,
+    "code": 1262.88,
     "vision": 1222.08
   },
   "kimi-k2.5-instant": {
-    "text": 1420.39,
-    "code": 1405.43,
+    "text": 1420.38,
+    "code": 1405.2,
     "vision": 1253.15
   },
   "deepseek-v3.2-thinking": {
-    "text": 1420.24,
-    "code": 1362.5
+    "text": 1420.13,
+    "code": 1362.32
   },
   "qwen3-vl-235b-a22b-instruct": {
-    "text": 1420.07,
+    "text": 1420.09,
     "vision": 1246.59
   },
   "deepseek-v3.1": {
-    "text": 1419.79
-  },
-  "deepseek-v3.1-terminus-thinking": {
-    "text": 1419.5
+    "text": 1419.89
   },
   "amazon-nova-experimental-chat-12-10": {
-    "text": 1419.38
+    "text": 1419.5
   },
   "gpt-5.5-instant": {
-    "text": 1419.3,
+    "text": 1419.49,
     "vision": 1250.3
   },
   "claude-opus-4.1-thinking-16k-20250805": {
-    "text": 1419.29
+    "text": 1419.32
+  },
+  "deepseek-v3.1-terminus-thinking": {
+    "text": 1419.25
   },
   "qwen3-235b-a22b-instruct-2507": {
-    "text": 1419.21
+    "text": 1419.18
   },
   "claude-opus-4.1-20250805": {
-    "text": 1418.48,
-    "code": 1391.12
-  },
-  "deepseek-v3.1-terminus": {
-    "text": 1417.66
+    "text": 1418.49,
+    "code": 1391.02
   },
   "qwen3.5-122b-a10b": {
-    "text": 1417.65,
-    "code": 1360.61,
+    "text": 1417.62,
+    "code": 1360.48,
     "vision": 1243.86
   },
   "gpt-4.5-preview-2025-02-27": {
-    "text": 1417.35,
+    "text": 1417.41,
     "vision": 1194.84
   },
   "qwen3-next-80b-a3b-instruct": {
-    "text": 1417.22
+    "text": 1417.28
+  },
+  "deepseek-v3.1-terminus": {
+    "text": 1417.17
   },
   "gemini-2.5-flash": {
-    "text": 1416.86,
+    "text": 1416.78,
     "vision": 1235.56
   },
   "deepseek-v3.1-thinking": {
-    "text": 1416.79
+    "text": 1416.77
   },
   "gpt-5.2-high": {
-    "text": 1416.3,
+    "text": 1416.41,
     "vision": 1245.84
   },
   "gemini-3.1-flash-lite-preview": {
-    "text": 1416.12,
-    "code": 1256.04,
+    "text": 1416.1,
+    "code": 1255.92,
     "vision": 1239.89
   },
   "qwen3-235b-a22b-thinking-2507": {
-    "text": 1415.34
+    "text": 1415.53
   },
   "amazon-nova-experimental-chat-11-10": {
-    "text": 1414.75
+    "text": 1414.72
   },
   "kimi-k2-thinking-turbo": {
-    "text": 1414.47,
-    "code": 1322.0
+    "text": 1414.43,
+    "code": 1321.99
   },
   "inkling-small": {
-    "text": 1413.96,
-    "code": 1407.67,
+    "text": 1413.99,
+    "code": 1407.39,
     "vision": 1236.14
   },
   "mistral-large-4": {
-    "text": 1413.67,
-    "code": 1570.13,
+    "text": 1413.77,
+    "code": 1571.4,
     "vision": 1245.41
   },
-  "gpt-6.2-sol-max": {
-    "text": 1413.66,
-    "code": 1753.91
-  },
-  "gpt-6.2-astra-max": {
-    "text": 1413.33,
-    "code": 1774.0
-  },
   "qwen3-max-2025-09-23": {
-    "text": 1412.77
+    "text": 1413.04
+  },
+  "gpt-6.2-sol-max": {
+    "text": 1413.01,
+    "code": 1754.84
   },
   "gpt-5.2": {
-    "text": 1411.93,
-    "code": 1419.2,
+    "text": 1412.1,
+    "code": 1418.94,
     "vision": 1228.41
   },
   "gpt-5.4-mini-high": {
-    "text": 1411.57,
-    "code": 1398.17,
+    "text": 1412.07,
+    "code": 1398.03,
     "vision": 1244.63
   },
   "grok-4-0709": {
-    "text": 1411.4,
+    "text": 1411.47,
     "vision": 1210.27
   },
   "mimo-v2-flash-non-thinking": {
-    "text": 1411.19,
-    "code": 1331.76
+    "text": 1411.16,
+    "code": 1331.69
   },
   "o3-2025-04-16": {
-    "text": 1409.73,
+    "text": 1409.88,
     "vision": 1214.03
   },
   "qwen3.5-27b": {
-    "text": 1408.85,
-    "code": 1357.62,
+    "text": 1409.24,
+    "code": 1357.36,
     "vision": 1239.19
   },
   "grok-4.1-fast-reasoning": {
-    "text": 1408.34,
-    "code": 1241.71,
+    "text": 1408.37,
+    "code": 1241.72,
     "vision": 1201.47
   },
   "nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4": {
-    "text": 1407.46,
-    "code": 1404.81,
+    "text": 1407.69,
+    "code": 1405.4,
     "vision": 1211.59
   },
   "grok-4-fast-non-reasoning": {
-    "text": 1406.86
+    "text": 1406.87
   },
   "gemini-2.5-flash-preview-09-2025": {
-    "text": 1406.52,
+    "text": 1406.62,
     "vision": 1252.93
   },
   "gpt-5-high": {
-    "text": 1406.39,
+    "text": 1406.54,
     "vision": 1207.96
   },
+  "gpt-6.2-astra-max": {
+    "text": 1405.96,
+    "code": 1776.89
+  },
   "hunyuan-vision-1.5-thinking": {
-    "text": 1406.16,
+    "text": 1405.87,
     "vision": 1179.14
   },
   "minimax-m2.7": {
-    "text": 1404.6,
-    "code": 1398.31
+    "text": 1404.54,
+    "code": 1398.36
   },
   "gpt-5-chat": {
-    "text": 1403.45,
+    "text": 1403.4,
     "vision": 1231.89
   },
+  "step-3.5-flash": {
+    "text": 1402.54
+  },
   "inkling-2-small": {
-    "text": 1402.83,
-    "code": 1638.82,
+    "text": 1401.65,
+    "code": 1638.6,
     "vision": 1239.05
   },
-  "step-3.5-flash": {
-    "text": 1402.61
-  },
   "hy3-preview": {
-    "text": 1401.56,
-    "code": 1358.95
+    "text": 1401.4,
+    "code": 1359.1
   },
   "hunyuan-t1-20250711": {
-    "text": 1400.76
+    "text": 1400.87
   },
   "qwen3-vl-235b-a22b-thinking": {
-    "text": 1400.56,
+    "text": 1400.53,
     "vision": 1206.74
   },
-  "grok-4.7-xhigh": {
-    "text": 1400.55,
-    "code": 1640.14,
-    "vision": 1230.32
-  },
-  "grok-4-fast-reasoning": {
-    "text": 1399.56,
-    "code": 1158.97
-  },
   "gpt-6-sol-max": {
-    "text": 1397.93,
-    "code": 1673.34,
+    "text": 1399.82,
+    "code": 1673.38,
     "vision": 1232.1
   },
+  "grok-4-fast-reasoning": {
+    "text": 1399.5,
+    "code": 1158.93
+  },
   "claude-haiku-5.5-high": {
-    "text": 1397.83,
-    "code": 1595.07
+    "text": 1398.92,
+    "code": 1594.98
+  },
+  "grok-4.7-xhigh": {
+    "text": 1398.8,
+    "code": 1640.48,
+    "vision": 1230.32
   },
   "qwen3.5-flash": {
-    "text": 1397.23,
-    "code": 1242.46
+    "text": 1397.4,
+    "code": 1242.34
   },
   "grok-4.3": {
-    "text": 1396.83,
-    "code": 1357.56,
+    "text": 1396.97,
+    "code": 1357.46,
     "vision": 1227.95
   },
   "claude-haiku-4.5-20251001": {
-    "text": 1396.54,
-    "code": 1330.08
-  },
-  "amazon-nova-experimental-chat-26-01-10": {
-    "text": 1394.87
+    "text": 1396.46,
+    "code": 1330.09
   },
   "mimo-v2-flash-thinking": {
-    "text": 1394.84,
-    "code": 1291.0
+    "text": 1394.91,
+    "code": 1290.96
   },
   "qwen3.5-35b-a3b": {
-    "text": 1394.76,
-    "code": 1253.17
+    "text": 1394.8,
+    "code": 1252.55
+  },
+  "amazon-nova-experimental-chat-26-01-10": {
+    "text": 1394.25
   },
   "amazon-nova-experimental-chat-10-20": {
-    "text": 1393.96
+    "text": 1393.91
   },
   "qwen3-235b-a22b-non-thinking": {
-    "text": 1393.48
+    "text": 1393.49
   },
   "minimax-m2.1-preview": {
-    "text": 1391.85,
-    "code": 1384.19
-  },
-  "gpt-6-luna-max": {
-    "text": 1390.58,
-    "code": 1578.92,
-    "vision": 1210.91
+    "text": 1392.08,
+    "code": 1384.16
   },
   "muse-glimmer": {
-    "text": 1389.06,
-    "code": 1352.76
+    "text": 1389.25,
+    "code": 1352.1
   },
   "gpt-5.3-chat": {
-    "text": 1389.04
+    "text": 1389.24
+  },
+  "gpt-6-luna-max": {
+    "text": 1388.54,
+    "code": 1580.06,
+    "vision": 1210.91
   },
   "solar-pro-4": {
-    "text": 1388.33,
-    "code": 1369.02
+    "text": 1387.87,
+    "code": 1369.4
   },
   "qwen3-30b-a3b-instruct-2507": {
-    "text": 1383.7
+    "text": 1383.72
   },
   "glm-4.5-air": {
-    "text": 1383.64
+    "text": 1383.65
   },
   "gpt-4.1-2025-04-14": {
-    "text": 1382.89,
+    "text": 1383.03,
     "vision": 1210.58
   },
   "kimi-k2-preview-0905": {
-    "text": 1380.09
+    "text": 1380.08
   },
   "gemini-2.5-flash-lite-preview-non-thinking-09-2025": {
-    "text": 1379.45,
+    "text": 1379.36,
     "vision": 1197.63
   },
   "nvidia-nemotron-3-super-120b-a12b": {
-    "text": 1377.26
+    "text": 1377.3
   },
   "hunyuan-turbos-20250416": {
-    "text": 1377.14
+    "text": 1377.25
   },
   "claude-opus-4-thinking-16k-20250514": {
-    "text": 1377.01,
+    "text": 1376.98,
     "vision": 1191.85
   },
   "glm-4.6v": {
-    "text": 1376.3,
+    "text": 1376.12,
     "vision": 1163.04
   },
   "deepseek-v3-0324": {
-    "text": 1374.56
+    "text": 1374.49
   },
   "gpt-5-mini-high": {
     "text": 1373.56,
     "vision": 1202.58
   },
   "deepseek-r1": {
-    "text": 1372.66
+    "text": 1372.71
   },
   "gpt-5.4-nano-high": {
-    "text": 1371.93,
+    "text": 1372.15,
     "vision": 1195.32
   },
   "kimi-k2-preview-0711": {
-    "text": 1371.02
+    "text": 1371.25
   },
   "mistral-medium-3-2505": {
     "text": 1370.16,
     "vision": 1156.82
   },
   "grok-3-mini-high": {
-    "text": 1369.66
+    "text": 1369.6
   },
   "gemini-2.5-flash-lite-preview-thinking-06-17": {
-    "text": 1369.37,
+    "text": 1369.33,
     "vision": 1187.42
   },
   "qwen3-next-80b-a3b-thinking": {
-    "text": 1368.54
+    "text": 1368.73
   },
   "qwen2.5-max": {
-    "text": 1366.63
+    "text": 1366.72
   },
   "qwen3-235b-a22b": {
-    "text": 1366.13
+    "text": 1366.27
   },
   "claude-opus-4-20250514": {
-    "text": 1365.86,
+    "text": 1366.01,
     "vision": 1175.43
   },
   "o1-2024-12-17": {
-    "text": 1365.81,
+    "text": 1365.86,
     "vision": 1168.31
   },
   "gpt-oss-120b": {
-    "text": 1365.42
+    "text": 1365.52
   },
   "grok-3-mini-beta": {
-    "text": 1364.5
+    "text": 1364.45
   },
   "amazon-nova-experimental-chat-10-09": {
-    "text": 1364.02
+    "text": 1364.17
   },
   "amazon-nova-2-lite": {
-    "text": 1361.82
+    "text": 1361.97
   },
   "ling-flash-2.0": {
-    "text": 1361.03
+    "text": 1361.26
   },
   "granite-4.2-30b": {
-    "text": 1360.89
+    "text": 1360.77
   },
   "minimax-m2.5": {
-    "text": 1359.33,
-    "code": 1386.03
+    "text": 1359.26,
+    "code": 1386.09
   },
   "gemma-3-27b-it": {
-    "text": 1357.77,
+    "text": 1357.89,
     "vision": 1164.44
   },
-  "intellect-3": {
-    "text": 1356.46
-  },
   "qwen3-coder-480b-a35b-instruct": {
-    "text": 1356.45,
-    "code": 1274.77
+    "text": 1356.46,
+    "code": 1274.48
+  },
+  "intellect-3": {
+    "text": 1356.33
   },
   "mercury-2": {
-    "text": 1354.78,
-    "code": 1169.97
+    "text": 1354.59,
+    "code": 1169.09
   },
   "gemini-2.0-flash-001": {
-    "text": 1354.13,
+    "text": 1354.16,
     "vision": 1157.85
   },
   "o4-mini-2025-04-16": {
@@ -862,836 +876,833 @@
     "vision": 1193.93
   },
   "o1-preview": {
-    "text": 1352.77
+    "text": 1352.81
   },
   "claude-sonnet-4-thinking-32k-20250514": {
-    "text": 1350.98,
+    "text": 1350.93,
     "vision": 1191.23
   },
   "glm-4.7-flash": {
-    "text": 1350.71
+    "text": 1350.86
   },
   "step-3": {
-    "text": 1350.21,
+    "text": 1350.28,
     "vision": 1176.03
   },
   "nvidia-nemotron-3-nano-30b-a3b-bf16": {
-    "text": 1348.09
+    "text": 1348.13
   },
   "inkling-2-mini": {
-    "text": 1343.68,
-    "code": 1561.77,
+    "text": 1346.6,
+    "code": 1560.67,
     "vision": 1181.2
   },
   "minimax-m1": {
-    "text": 1342.67
+    "text": 1342.53
   },
   "gpt-4.1-mini-2025-04-14": {
-    "text": 1340.38,
+    "text": 1340.52,
     "vision": 1181.41
   },
   "trinity-large-thinking": {
     "text": 1340.15,
-    "code": 1237.73
-  },
-  "minimax-m2": {
-    "text": 1340.13,
-    "code": 1298.88
+    "code": 1237.08
   },
   "qwen3-32b": {
-    "text": 1340.04
+    "text": 1340.1
+  },
+  "minimax-m2": {
+    "text": 1340.03,
+    "code": 1298.82
   },
   "claude-sonnet-4-20250514": {
-    "text": 1339.16,
+    "text": 1339.28,
     "vision": 1175.4
   },
   "trinity-large-preview": {
-    "text": 1338.95
-  },
-  "mistral-small-3.2-2506": {
-    "text": 1338.33,
-    "vision": 1142.03
+    "text": 1339.02
   },
   "llama-3.3-nemotron-super-49b-v1.5": {
-    "text": 1338.23
+    "text": 1338.52
+  },
+  "mistral-small-3.2-2506": {
+    "text": 1338.3,
+    "vision": 1142.03
   },
   "o3-mini-high": {
-    "text": 1336.56
+    "text": 1336.62
   },
   "step-1o-turbo-202506": {
-    "text": 1335.67,
+    "text": 1335.6,
     "vision": 1185.34
   },
   "gemma-3-12b-it": {
-    "text": 1334.17
+    "text": 1334.23
   },
   "ring-flash-2.0": {
-    "text": 1333.8
-  },
-  "glm-4.5v": {
-    "text": 1332.62,
-    "vision": 1154.05
+    "text": 1333.82
   },
   "deepseek-v3": {
-    "text": 1332.49
+    "text": 1332.54
+  },
+  "glm-4.5v": {
+    "text": 1332.52,
+    "vision": 1154.05
   },
   "command-a-03-2025": {
-    "text": 1330.85
+    "text": 1331.11
   },
   "glm-4-plus-0111": {
-    "text": 1330.82
-  },
-  "nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4": {
-    "text": 1329.62
+    "text": 1330.87
   },
   "gemini-2.0-flash-lite-preview-02-05": {
-    "text": 1329.55,
+    "text": 1329.6,
     "vision": 1100.36
   },
+  "nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4": {
+    "text": 1329.09
+  },
   "qwq-32b": {
-    "text": 1329.04
+    "text": 1328.94
   },
   "qwen-plus-0125": {
-    "text": 1326.4
+    "text": 1326.45
   },
   "step-2-16k-exp-202412": {
-    "text": 1320.9
+    "text": 1320.94
   },
   "gpt-5-nano-high": {
-    "text": 1320.05,
+    "text": 1320.08,
     "vision": 1159.16
   },
   "hunyuan-turbos-20250226": {
-    "text": 1319.73
+    "text": 1319.78
   },
   "o3-mini": {
-    "text": 1319.54
+    "text": 1319.6
   },
   "llama-3.1-nemotron-ultra-253b-v1": {
-    "text": 1319.49
-  },
-  "gemini-1.5-pro-002": {
-    "text": 1319.13,
-    "vision": 1161.35
+    "text": 1319.55
   },
   "granite-4.2-8b": {
-    "text": 1318.53
+    "text": 1319.27
+  },
+  "gemini-1.5-pro-002": {
+    "text": 1319.17,
+    "vision": 1161.35
   },
   "o1-mini": {
-    "text": 1317.07
+    "text": 1317.12
   },
   "qwen3-30b-a3b": {
-    "text": 1316.75
+    "text": 1316.81
   },
   "claude-3.7-sonnet-thinking-32k-20250219": {
-    "text": 1314.36,
+    "text": 1314.4,
     "vision": 1168.7
   },
   "hunyuan-turbo-0110": {
-    "text": 1311.42
+    "text": 1311.47
   },
   "olmo-3.1-32b-instruct": {
-    "text": 1311.18
+    "text": 1311.35
   },
   "llama-3.3-nemotron-super-49b-v1": {
-    "text": 1308.37
+    "text": 1308.42
   },
   "gemma-3n-e4b-it": {
-    "text": 1305.65
+    "text": 1305.63
   },
   "grok-2-2024-08-13": {
-    "text": 1304.57
+    "text": 1304.61
   },
   "yi-lightning": {
-    "text": 1301.53
+    "text": 1301.57
   },
   "gpt-4o-2024-05-13": {
-    "text": 1300.43,
+    "text": 1300.47,
     "vision": 1136.57
   },
-  "olmo-3-32b-think": {
-    "text": 1299.23
-  },
   "claude-3.7-sonnet-20250219": {
-    "text": 1299.19,
+    "text": 1299.24,
     "vision": 1150.79
   },
   "qwen2.5-plus-1127": {
+    "text": 1299.19
+  },
+  "olmo-3-32b-think": {
     "text": 1299.14
   },
   "claude-3.5-sonnet-20241022": {
-    "text": 1297.87,
+    "text": 1297.85,
     "vision": 1125.47
   },
   "deepseek-v2.5-1210": {
-    "text": 1293.92
+    "text": 1293.97
   },
   "granite-4.2-3b": {
-    "text": 1292.61
+    "text": 1293.2
   },
   "athene-v2-chat": {
-    "text": 1291.45
+    "text": 1291.5
   },
   "granite-4.1-8b": {
-    "text": 1291.18,
-    "code": 1193.63
+    "text": 1291.22,
+    "code": 1193.27
   },
   "gemma-3-4b-it": {
-    "text": 1290.76
+    "text": 1290.81
   },
   "glm-4-plus": {
-    "text": 1289.65
+    "text": 1289.69
   },
   "hunyuan-large-2025-02-10": {
-    "text": 1287.95
+    "text": 1288.0
   },
   "gpt-oss-20b": {
-    "text": 1287.57
+    "text": 1287.47
   },
   "llama-4-maverick-17b-128e-instruct": {
-    "text": 1287.25,
+    "text": 1287.33,
     "vision": 1141.65
   },
-  "molmo-2-8b": {
-    "text": 1286.79,
-    "vision": 1080.74
-  },
   "gemini-1.5-flash-002": {
-    "text": 1286.65,
+    "text": 1286.69,
     "vision": 1140.59
   },
+  "molmo-2-8b": {
+    "text": 1286.68,
+    "vision": 1080.74
+  },
   "gpt-4o-mini-2024-07-18": {
-    "text": 1286.37,
+    "text": 1286.41,
     "vision": 1065.57
   },
   "gpt-4.1-nano-2025-04-14": {
-    "text": 1284.75,
+    "text": 1284.81,
     "vision": 1063.18
   },
   "llama-3.1-405b-instruct-bf16": {
-    "text": 1283.68
+    "text": 1283.73
   },
   "llama-3.1-nemotron-70b-instruct": {
-    "text": 1282.65
+    "text": 1282.69
   },
   "gpt-4o-2024-08-06": {
-    "text": 1282.54,
+    "text": 1282.58,
     "vision": 1064.5
   },
   "qwen-max-0919": {
-    "text": 1281.88
-  },
-  "mercury": {
-    "text": 1281.82
+    "text": 1281.92
   },
   "llama-3.1-405b-instruct-fp8": {
-    "text": 1281.8
+    "text": 1281.84
+  },
+  "mercury": {
+    "text": 1281.83
   },
   "claude-3.5-sonnet-20240620": {
-    "text": 1280.91,
+    "text": 1280.96,
     "vision": 1120.26
   },
   "grok-2-mini-2024-08-13": {
-    "text": 1280.69
+    "text": 1280.73
   },
   "llama-4-scout-17b-16e-instruct": {
-    "text": 1279.07,
+    "text": 1279.14,
     "vision": 1118.55
   },
   "gemini-advanced-0514": {
-    "text": 1278.55
+    "text": 1278.6
   },
   "mistral-small-3.1-24b-instruct-2503": {
-    "text": 1277.11,
+    "text": 1277.02,
     "vision": 1136.22
   },
   "llama-3.3-70b-instruct": {
-    "text": 1274.29
+    "text": 1274.34
   },
   "hunyuan-standard-2025-02-10": {
-    "text": 1273.99
+    "text": 1274.04
   },
   "gemini-1.5-pro-001": {
-    "text": 1273.49,
+    "text": 1273.53,
     "vision": 1088.25
   },
   "gpt-4-turbo-2024-04-09": {
-    "text": 1271.69,
+    "text": 1271.73,
     "vision": 1089.82
   },
   "deepseek-v2.5": {
-    "text": 1271.25
+    "text": 1271.29
   },
   "olmo-3.1-32b-think": {
-    "text": 1270.92
+    "text": 1271.1
   },
   "qwen2.5-72b-instruct": {
-    "text": 1269.01
+    "text": 1269.06
   },
   "mistral-large-2-2407": {
-    "text": 1266.14
+    "text": 1266.18
   },
   "mistral-large-2411": {
-    "text": 1265.3
+    "text": 1265.35
   },
   "athene-70b-0725": {
-    "text": 1265.13
+    "text": 1265.18
   },
   "gpt-4-turbo-preview-1106": {
-    "text": 1263.43
+    "text": 1263.48
   },
   "hunyuan-large-vision": {
-    "text": 1263.01,
+    "text": 1263.1,
     "vision": 1179.91
   },
   "gpt-4-turbo-preview-0125": {
-    "text": 1262.2
+    "text": 1262.24
   },
   "claude-3-opus-20240229": {
-    "text": 1262.0,
+    "text": 1262.04,
     "vision": 1022.88
   },
   "llama-3.1-70b-instruct": {
-    "text": 1260.9
+    "text": 1260.95
   },
   "amazon-nova-pro-1.0": {
-    "text": 1258.68,
+    "text": 1258.73,
     "vision": 980.39
   },
   "llama-3.1-tulu-3-70b": {
-    "text": 1255.72
+    "text": 1255.76
   },
   "claude-3.5-haiku-20241022": {
-    "text": 1255.33,
+    "text": 1255.45,
     "vision": 1092.03
   },
   "magistral-medium-2506": {
-    "text": 1254.8
+    "text": 1254.99
   },
   "reka-core-20240904": {
-    "text": 1248.37
+    "text": 1248.42
   },
   "granite-4.0-h-small": {
-    "text": 1241.31
+    "text": 1241.18
   },
   "gemini-1.5-flash-001": {
-    "text": 1239.29,
+    "text": 1239.34,
     "vision": 1007.91
   },
   "jamba-1.5-large": {
-    "text": 1237.02
+    "text": 1237.06
   },
   "mistral-small-24b-instruct-2501": {
-    "text": 1233.54
+    "text": 1233.6
   },
   "gemma-2-27b-it": {
-    "text": 1231.37
+    "text": 1231.42
   },
   "qwen2.5-coder-32b-instruct": {
-    "text": 1230.04
+    "text": 1230.08
   },
   "command-r+-08-2024": {
-    "text": 1228.89
+    "text": 1228.94
   },
   "amazon-nova-lite-1.0": {
-    "text": 1228.48,
+    "text": 1228.53,
     "vision": 990.39
   },
   "llama-3.1-nemotron-51b-instruct": {
-    "text": 1227.99
+    "text": 1228.03
   },
   "gemma-2-9b-it-simpo": {
-    "text": 1227.06
+    "text": 1227.1
   },
   "glm-4-0520": {
-    "text": 1225.9
+    "text": 1225.95
   },
   "gemini-1.5-flash-8b-001": {
-    "text": 1225.85,
+    "text": 1225.9,
     "vision": 1044.05
   },
   "nemotron-4-340b-instruct": {
-    "text": 1224.81
+    "text": 1224.85
   },
   "aya-expanse-32b": {
-    "text": 1224.0
+    "text": 1224.05
   },
   "llama-3-70b-instruct": {
-    "text": 1220.79
+    "text": 1220.83
   },
   "claude-3-sonnet-20240229": {
-    "text": 1218.03,
+    "text": 1218.08,
     "vision": 983.87
   },
-  "reka-flash-20240904": {
-    "text": 1217.91
-  },
   "olmo-2-32b-instruct-0325": {
-    "text": 1217.91
+    "text": 1217.96
+  },
+  "reka-flash-20240904": {
+    "text": 1217.96
   },
   "phi-4": {
-    "text": 1216.68
+    "text": 1216.73
   },
   "amazon-nova-micro-1.0": {
-    "text": 1208.42
+    "text": 1208.46
   },
   "gemma-2-9b-it": {
-    "text": 1207.39
+    "text": 1207.43
   },
   "gpt-4-0314": {
-    "text": 1206.0
+    "text": 1206.05
   },
   "command-r+": {
-    "text": 1203.82
+    "text": 1203.87
   },
   "qwen2-72b-instruct": {
-    "text": 1203.27
+    "text": 1203.31
   },
   "hunyuan-standard-256k": {
-    "text": 1201.92
+    "text": 1201.97
   },
   "claude-3-haiku-20240307": {
-    "text": 1194.67,
+    "text": 1194.72,
     "vision": 950.1
   },
   "llama-3.1-tulu-3-8b": {
-    "text": 1193.3
+    "text": 1193.35
   },
   "deepseek-coder-v2": {
-    "text": 1191.18
+    "text": 1191.23
   },
   "ministral-8b-2410": {
-    "text": 1190.91
+    "text": 1190.96
   },
   "command-r-08-2024": {
-    "text": 1187.35
+    "text": 1187.4
   },
   "jamba-1.5-mini": {
-    "text": 1186.67
+    "text": 1186.71
   },
   "llama-3.1-8b-instruct": {
-    "text": 1186.57
+    "text": 1186.62
   },
   "gpt-4-0613": {
-    "text": 1186.0
+    "text": 1186.04
   },
   "aya-expanse-8b": {
-    "text": 1185.1
+    "text": 1185.15
   },
   "mistral-large-2402": {
-    "text": 1176.47
+    "text": 1176.51
   },
   "qwen1.5-110b-chat": {
-    "text": 1174.56
+    "text": 1174.61
   },
   "yi-1.5-34b-chat": {
-    "text": 1172.95
+    "text": 1173.0
   },
   "reka-flash-21b-online-20240226": {
-    "text": 1170.43
+    "text": 1170.47
   },
   "qwen1.5-72b-chat": {
-    "text": 1166.15
+    "text": 1166.19
   },
   "llama-3-8b-instruct": {
-    "text": 1165.6
+    "text": 1165.64
   },
   "mistral-medium": {
-    "text": 1165.13
+    "text": 1165.18
   },
   "reka-flash-21b-20240226": {
-    "text": 1164.98
+    "text": 1165.03
   },
   "command-r": {
-    "text": 1163.13
+    "text": 1163.17
   },
   "mixtral-8x22b-instruct-v0.1": {
-    "text": 1161.98
+    "text": 1162.02
   },
   "qwq-32b-preview": {
-    "text": 1161.79
+    "text": 1161.83
   },
   "internlm2.5-20b-chat": {
-    "text": 1158.44
+    "text": 1158.48
   },
   "gemma-2-2b-it": {
-    "text": 1155.77
+    "text": 1155.82
   },
   "granite-3.1-8b-instruct": {
-    "text": 1149.52
+    "text": 1149.57
   },
   "gemini-pro-dev-api": {
-    "text": 1148.84
+    "text": 1148.89
   },
   "zephyr-orpo-141b-a35b-v0.1": {
-    "text": 1143.69
+    "text": 1143.73
   },
   "phi-3-medium-4k-instruct": {
-    "text": 1137.54
+    "text": 1137.59
   },
   "qwen1.5-32b-chat": {
-    "text": 1137.2
+    "text": 1137.24
   },
   "starling-lm-7b-beta": {
-    "text": 1132.04
+    "text": 1132.08
   },
   "mixtral-8x7b-instruct-v0.1": {
-    "text": 1131.55
+    "text": 1131.6
   },
   "gemini-pro": {
-    "text": 1130.53
+    "text": 1130.58
   },
   "yi-34b-chat": {
-    "text": 1128.46
+    "text": 1128.51
   },
   "qwen1.5-14b-chat": {
-    "text": 1127.69
+    "text": 1127.73
   },
   "granite-3.1-2b-instruct": {
-    "text": 1127.4
+    "text": 1127.45
   },
   "gpt-3.5-turbo-0125": {
-    "text": 1124.91
+    "text": 1124.96
   },
   "tulu-2-dpo-70b": {
-    "text": 1121.03
+    "text": 1121.07
   },
   "wizardlm-70b": {
-    "text": 1119.51
+    "text": 1119.56
   },
   "dbrx-instruct-preview": {
-    "text": 1118.86
+    "text": 1118.91
   },
   "llama-2-70b-chat": {
-    "text": 1115.22
+    "text": 1115.26
   },
   "nous-hermes-2-mixtral-8x7b-dpo": {
-    "text": 1112.03
+    "text": 1112.08
   },
   "phi-3-small-8k-instruct": {
-    "text": 1109.82
+    "text": 1109.86
   },
   "llama-3.2-3b-instruct": {
-    "text": 1109.53
+    "text": 1109.57
   },
   "starling-lm-7b-alpha": {
-    "text": 1107.65
+    "text": 1107.7
   },
   "openchat-3.5-0106": {
-    "text": 1106.6
+    "text": 1106.65
   },
   "vicuna-33b": {
-    "text": 1105.25
+    "text": 1105.3
   },
   "deepseek-llm-67b-chat": {
-    "text": 1105.02
+    "text": 1105.07
   },
   "snowflake-arctic-instruct": {
-    "text": 1100.97
+    "text": 1101.01
   },
   "llama-2-70b-steerlm-chat": {
-    "text": 1098.08
+    "text": 1098.13
   },
   "openchat-3.5": {
-    "text": 1097.02
+    "text": 1097.07
   },
   "granite-3.0-8b-instruct": {
-    "text": 1096.44
+    "text": 1096.48
   },
   "gpt-3.5-turbo-1106": {
-    "text": 1094.11
+    "text": 1094.16
   },
   "gemma-1.1-7b-it": {
-    "text": 1093.96
+    "text": 1094.01
   },
   "openhermes-2.5-mistral-7b": {
-    "text": 1092.49
+    "text": 1092.54
   },
   "mistral-7b-instruct-v0.2": {
-    "text": 1089.56
+    "text": 1089.6
   },
   "llama-2-13b-chat": {
-    "text": 1084.45
+    "text": 1084.49
   },
   "qwen1.5-7b-chat": {
-    "text": 1083.45
+    "text": 1083.5
   },
   "solar-10.7b-instruct-v1.0": {
-    "text": 1083.08
+    "text": 1083.12
   },
   "dolphin-2.2.1-mistral-7b": {
-    "text": 1080.96
+    "text": 1081.01
   },
   "phi-3-mini-4k-instruct-june-2024": {
-    "text": 1079.95
+    "text": 1079.99
   },
   "granite-3.0-2b-instruct": {
-    "text": 1079.84
+    "text": 1079.88
   },
   "wizardlm-13b": {
-    "text": 1076.53
+    "text": 1076.57
   },
   "phi-3-mini-4k-instruct": {
-    "text": 1073.3
+    "text": 1073.34
   },
   "zephyr-7b-beta": {
-    "text": 1069.41
+    "text": 1069.46
   },
   "mpt-30b-chat": {
-    "text": 1068.6
+    "text": 1068.64
   },
   "code-llama-34b-instruct": {
-    "text": 1065.47
+    "text": 1065.52
   },
   "zephyr-7b-alpha": {
-    "text": 1058.36
+    "text": 1058.4
   },
   "vicuna-13b": {
-    "text": 1057.65
+    "text": 1057.69
   },
   "code-llama-70b-instruct": {
-    "text": 1057.23
+    "text": 1057.28
   },
   "gemma-7b-it": {
-    "text": 1056.15
+    "text": 1056.19
   },
   "llama-3.2-1b-instruct": {
-    "text": 1054.63
+    "text": 1054.67
   },
   "falcon-180b-chat": {
-    "text": 1054.34
+    "text": 1054.39
   },
   "llama-2-7b-chat": {
-    "text": 1053.39
+    "text": 1053.43
   },
   "guanaco-33b": {
-    "text": 1053.37
+    "text": 1053.41
   },
   "qwen-14b-chat": {
-    "text": 1051.02
+    "text": 1051.06
   },
   "phi-3-mini-128k-instruct": {
-    "text": 1050.38
+    "text": 1050.42
   },
   "smollm2-1.7b-instruct": {
-    "text": 1042.02
+    "text": 1042.06
   },
   "stripedhyena-nous-7b": {
-    "text": 1038.43
+    "text": 1038.47
   },
   "olmo-7b-instruct": {
-    "text": 1031.8
+    "text": 1031.85
   },
   "vicuna-7b": {
-    "text": 1030.94
+    "text": 1030.98
   },
   "palm-2": {
-    "text": 1027.23
+    "text": 1027.27
   },
   "mistral-7b-instruct": {
-    "text": 1023.5
+    "text": 1023.54
   },
   "gemma-1.1-2b-it": {
-    "text": 1022.21
+    "text": 1022.26
   },
   "gemma-2b-it": {
-    "text": 1002.14
+    "text": 1002.18
   },
   "qwen1.5-4b-chat": {
-    "text": 997.22
+    "text": 997.27
   },
   "koala-13b": {
-    "text": 989.6
+    "text": 989.64
   },
   "chatglm3-6b": {
-    "text": 972.03
+    "text": 972.07
   },
   "gpt4all-13b-snoozy": {
-    "text": 956.17
+    "text": 956.21
   },
   "mpt-7b-chat": {
-    "text": 955.21
+    "text": 955.25
   },
   "rwkv-4-raven-14b": {
-    "text": 948.38
+    "text": 948.42
   },
   "chatglm2-6b": {
-    "text": 938.62
+    "text": 938.66
   },
   "alpaca-13b": {
-    "text": 932.8
+    "text": 932.84
   },
   "chatglm-6b": {
-    "text": 918.45
+    "text": 918.5
   },
   "openassistant-pythia-12b": {
-    "text": 916.06
+    "text": 916.1
   },
   "fastchat-t5-3b": {
-    "text": 894.39
+    "text": 894.43
   },
   "stablelm-tuned-alpha-7b": {
-    "text": 866.56
+    "text": 866.61
   },
   "dolly-2.0-12b": {
-    "text": 851.12
+    "text": 851.16
   },
   "llama-13b": {
-    "text": 833.5
-  },
-  "gpt-6.3-astra-max": {
-    "code": 1951.28
+    "text": 833.54
   },
   "claude-opus-5.5-max": {
-    "code": 1817.67
+    "code": 1818.68
   },
   "claude-fable-5.2-xhigh": {
-    "code": 1816.7
-  },
-  "gemini-4-neon-xhigh": {
-    "code": 1757.01
-  },
-  "qwen4-max-xhigh": {
-    "code": 1740.84
-  },
-  "minimax-m4": {
-    "code": 1732.82
+    "code": 1817.66
   },
   "mai-code-2.1": {
-    "code": 1726.49
+    "code": 1740.2
+  },
+  "qwen4-max-xhigh": {
+    "code": 1738.11
   },
   "muse-wonder-full-max": {
-    "code": 1722.19
+    "code": 1722.16
   },
   "claude-sonnet-5.5-high": {
-    "code": 1711.04
+    "code": 1709.96
   },
-  "gemini-4-hydrogen-xhigh": {
-    "code": 1701.5
+  "deepseek-v4.1-flash-20261214-max": {
+    "code": 1709.64
   },
   "glm-5.4-max": {
-    "code": 1692.66
+    "code": 1690.88
+  },
+  "seed-2.2-turbo": {
+    "code": 1671.33
   },
   "qwen3.8-max-0902": {
-    "code": 1668.31
+    "code": 1668.09
   },
   "deepseek-v4.1-flash-20261017-max": {
-    "code": 1655.88
+    "code": 1656.57
   },
   "hy4": {
-    "code": 1653.29
+    "code": 1651.75
   },
   "muse-ember-1.1-max": {
-    "code": 1646.18
+    "code": 1651.61
   },
   "hy4-preview": {
-    "code": 1631.52
+    "code": 1631.11
   },
   "qwen3.8-flash-next": {
-    "code": 1625.92
+    "code": 1626.86
   },
   "muse-spark-1.3-xhigh": {
-    "code": 1617.77,
+    "code": 1617.0,
     "vision": 1302.62
   },
   "ernie-5.5-flash-preview": {
-    "code": 1616.51
+    "code": 1616.55
   },
   "gpt-5.6-sol-xhigh-codex-harness": {
-    "code": 1615.57
+    "code": 1615.53
   },
   "ergo": {
-    "code": 1614.63
+    "code": 1613.94
   },
   "u2-flash": {
-    "code": 1605.52
+    "code": 1605.08
   },
   "deepseek-v4-flash-high": {
-    "code": 1582.45
+    "code": 1582.18
   },
   "minimax-m3.1-flash": {
-    "code": 1582.03
-  },
-  "muse-ember-max": {
     "code": 1581.44
   },
   "step-5-preview-high": {
-    "code": 1577.05
+    "code": 1580.32
+  },
+  "hy4-flash": {
+    "code": 1575.63
   },
   "qwen4-35b-a3b": {
-    "code": 1564.77
+    "code": 1564.2
   },
   "muse-spark-open-max": {
-    "code": 1524.39
+    "code": 1522.5
   },
   "gpt-5.6-terra-xhigh-codex-harness": {
-    "code": 1520.58
+    "code": 1520.56
   },
   "gpt-5.6-luna-xhigh-codex-harness": {
-    "code": 1519.6
+    "code": 1519.59
   },
   "seed2.1-pro-preview": {
-    "code": 1517.53
+    "code": 1517.54
   },
   "qwen3.7-max-20260517": {
-    "code": 1516.32
+    "code": 1516.21
   },
   "gpt-5.5-xhigh-codex-harness": {
-    "code": 1512.48
+    "code": 1512.61
   },
   "gpt-5.5-high-codex-harness": {
-    "code": 1487.5
+    "code": 1487.7
   },
   "spark-x2.6": {
-    "code": 1487.1
+    "code": 1486.56
   },
   "kimi-k2.7-code": {
-    "code": 1474.9
+    "code": 1474.67
   },
   "gpt-5.4-high-codex-harness": {
-    "code": 1461.77
+    "code": 1461.53
   },
   "gpt-5.5-codex-harness": {
-    "code": 1455.77
+    "code": 1456.06
   },
   "gpt-5.4-medium-codex-harness": {
-    "code": 1442.12
+    "code": 1441.76
   },
   "gpt-5-medium": {
-    "code": 1417.65
+    "code": 1417.62
   },
   "gpt-5.3-codex-codex-harness": {
-    "code": 1371.09
+    "code": 1370.71
   },
   "gpt-5.1-medium": {
-    "code": 1397.4
+    "code": 1397.44
   },
   "laguna-m.1": {
-    "code": 1350.36
+    "code": 1350.06
   },
   "gpt-5.2-codex": {
-    "code": 1339.25
+    "code": 1339.07
   },
   "gpt-5.1-codex": {
-    "code": 1338.29
+    "code": 1338.45
   },
   "laguna-xs.2": {
-    "code": 1303.04
+    "code": 1303.19
   },
   "kat-coder-pro-v1": {
-    "code": 1256.96
+    "code": 1256.95
   },
   "gpt-5.1-codex-mini": {
-    "code": 1243.98
+    "code": 1243.96
   },
   "devstral-2": {
-    "code": 1195.6
+    "code": 1195.5
   },
   "grok-code-fast-1": {
     "code": 1165.94
   },
   "devstral-medium-2507": {
-    "code": 1072.13
+    "code": 1072.06
+  },
+  "deepseek-v4.1-flash-20260910-max": {
+    "vision": 1278.32
   },
   "ernie-5.0-preview-1220": {
     "vision": 1248.01
@@ -1775,7 +1786,7 @@
     "vision": 811.68
   },
   "_meta": {
-    "fetched": "2026-12-15T00:55:56.215938+00:00",
+    "fetched": "2026-12-21T14:34:19.214228+00:00",
     "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "categories": [
       "text",
