@@ -25,12 +25,16 @@ P = {
  "sonya": "the SAME girl years later: now a woman about 30, still slender but faded, same long dark braid wound around her head, quiet resigned patient gentle expression, a little sad, modest plain grey dress, knitting needles in her hands",
  "denisov": "the SAME hussar years later: now a retired general about 45, same short build, black curly hair and big moustache now streaked with grey, ruddy face with a few wrinkles, grumpy fiery eyes, general's uniform coat with epaulettes",
  "natalia_r": "the SAME countess years later: now an old widow about 60, white hair under a lace widow's cap, thin frail face, faded vacant gentle eyes, black mourning dress with a shawl",
+ "petya": "the SAME boy in autumn 1812, the last time we see him: about 15, round rosy face, eager shining eyes, tousled dark hair, "
+          "a too-big officer's uniform and a burka of a young hussar ensign in Denisov's partisan detachment, excited and proud",
  "nikolenka": "the SAME boy years later: now a thin sickly but clever boy about 15, curly light-brown hair, large luminous thoughtful eyes like his father's, pale face, dreamy expression, dark jacket with a white collar",
 }
 
+# когда герой на втором портрете: почти все — эпилог, Петя — осень 1812 (в последний раз перед гибелью)
+WHEN = {"petya": "Russia, autumn 1812, partisan war, War and Peace"}
 STYLE = ("Anime-style character portrait, head and shoulders, facing slightly to the side, "
  "clean expressive anime line art with soft cel shading, muted warm palette. Same art style, same character as the reference image, "
- "keep the face recognizable. Setting: Russia 1820, epilogue of War and Peace, historically accurate costume. Character: {desc}. "
+ "keep the face recognizable. Setting: {when}, historically accurate costume. Character: {desc}. "
  "Plain neutral warm off-white paper background with a very subtle soft vignette, no scenery. "
  "No text, no letters, no signature, no watermark, no frame.")
 
@@ -52,7 +56,7 @@ def gen_end(i):
     buf = io.BytesIO()
     Image.open(os.path.join(DIR, i + ".webp")).convert("RGB").resize((1024, 1024), Image.LANCZOS).save(buf, "PNG")
     r = requests.post("https://api.openai.com/v1/images/edits", headers={"Authorization": "Bearer " + key},
-        data={"model": MODEL, "prompt": STYLE.format(desc=P[i]), "size": "1024x1024", "quality": "medium", "n": "1"},
+        data={"model": MODEL, "prompt": STYLE.format(desc=P[i], when=WHEN.get(i, "Russia 1820, epilogue of War and Peace")), "size": "1024x1024", "quality": "medium", "n": "1"},
         files={"image[]": (i + ".png", buf.getvalue(), "image/png")}, timeout=400)
     if r.status_code != 200: return i, "HTTP %s %s" % (r.status_code, r.text[:200])
     optimize(i + "_end", Image.open(io.BytesIO(base64.b64decode(r.json()["data"][0]["b64_json"]))))
