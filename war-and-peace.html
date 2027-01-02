@@ -25,6 +25,12 @@
     --pin: #d23b3b;
     --modal-bg: rgba(30, 30, 40, 0.45);
     --tray-bg: rgba(253, 253, 248, 0.92);
+    --polaroid: #fffdf7;
+    --polaroid-ink: #2b2b33;
+    --photo-bg: #efe9da;
+    --tape: rgba(246, 226, 150, 0.78);
+    --lift: 0 1px 1px rgba(40, 30, 10, 0.10), 0 6px 14px -4px rgba(40, 30, 10, 0.28);
+    --lift-hi: 0 2px 2px rgba(40, 30, 10, 0.12), 0 16px 28px -8px rgba(40, 30, 10, 0.38);
   }
   [data-theme="dark"] {
     --board-bg: #22312b;
@@ -43,6 +49,20 @@
     --pin: #ff6f5e;
     --modal-bg: rgba(0, 0, 0, 0.6);
     --tray-bg: rgba(34, 49, 43, 0.92);
+    --polaroid: #ece6d4;
+    --polaroid-ink: #2b2b33;
+    --photo-bg: #d9d1bb;
+    --tape: rgba(240, 234, 216, 0.32);
+    --lift: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 16px -4px rgba(0, 0, 0, 0.55);
+    --lift-hi: 0 2px 2px rgba(0, 0, 0, 0.35), 0 18px 30px -8px rgba(0, 0, 0, 0.65);
+  }
+  /* меловая пыль на тёмной доске */
+  [data-theme="dark"] .viewport {
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.045), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.035), transparent 50%),
+      linear-gradient(var(--board-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--board-grid) 1px, transparent 1px);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,16 +74,20 @@
     color: var(--ink);
     background: var(--board-bg);
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   /* ── Top bar ─────────────────────────────── */
   .topbar {
     position: fixed; inset: 0 0 auto 0; z-index: 40;
-    display: flex; align-items: center; gap: 0.6rem;
-    padding: 0.5rem 0.9rem;
+    display: flex; align-items: center; gap: 0.55rem;
+    padding: 0.55rem max(1rem, env(safe-area-inset-right)) 0.55rem max(1rem, env(safe-area-inset-left));
     background: var(--tray-bg);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 2px solid var(--ink);
+    box-shadow: 0 4px 14px -10px rgba(0,0,0,0.5);
   }
   .topbar h1 {
     font-family: 'Caveat', cursive;
@@ -73,8 +97,12 @@
     white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis;
   }
+  .topbar h1 .dot { color: var(--marker-red); margin: 0 0.15em; }
   .topbar .progress {
-    font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap;
+    font-size: 0.88rem; color: var(--ink-soft); white-space: nowrap;
+    padding: 0.05rem 0.6rem;
+    border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 60%, transparent);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   }
   .topbar .spacer { flex: 1; }
   .tool-btn {
@@ -84,8 +112,10 @@
     background: var(--card-paper);
     border: 2px solid var(--ink);
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    min-width: 2.3rem; min-height: 2.1rem;
     padding: 0.15rem 0.65rem;
     cursor: pointer;
+    box-shadow: 2px 2px 0 var(--sticky-shadow);
     transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .tool-btn:hover { transform: scale(1.06) rotate(-1deg); }
@@ -136,47 +166,64 @@
   }
   .cluster-label.small { font-size: 1.5rem; border-bottom-width: 3px; }
 
-  /* ── Character cards ─────────────────────── */
+  /* ── Character cards: полароиды на кнопке ─ */
   .char {
     position: absolute; z-index: 3;
     width: 156px;
-    background: var(--card-paper);
-    border: 2.5px solid var(--card-border);
-    border-radius: 12px 255px 15px 225px / 225px 15px 255px 12px;
-    padding: 10px 8px 8px;
+    font: inherit; color: var(--polaroid-ink);
+    background: var(--polaroid);
+    border: none;
+    border-radius: 3px;
+    padding: 9px 9px 8px;
     text-align: center;
     cursor: pointer;
-    box-shadow: 3px 4px 0 var(--sticky-shadow);
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+    box-shadow: var(--lift);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
   }
-  .char:hover { transform: scale(1.05) rotate(1deg); z-index: 6; }
-  .char:focus-visible { outline: 3px dashed var(--marker-blue); outline-offset: 3px; }
+  .char:hover { transform: rotate(0deg) scale(1.06) translateY(-3px); box-shadow: var(--lift-hi); z-index: 6; }
+  .char:focus-visible { outline: 3px dashed var(--marker-blue); outline-offset: 4px; }
   .char::before { /* канцелярская кнопка */
     content: "";
-    position: absolute; top: -9px; left: 50%;
-    width: 14px; height: 14px; margin-left: -7px;
+    position: absolute; top: -7px; left: 50%; z-index: 2;
+    width: 16px; height: 16px; margin-left: -8px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ff8f80, var(--pin) 65%);
-    box-shadow: 0 2px 3px rgba(0,0,0,0.35);
+    background: radial-gradient(circle at 35% 30%, #ffb0a4, var(--pin) 60%, #8d1f1f);
+    box-shadow: 1px 3px 3px rgba(0,0,0,0.4);
   }
-  .char .avatar { width: 92px; height: 92px; margin: 0 auto; }
-  .char .avatar svg { width: 100%; height: 100%; }
+  .char .avatar {
+    width: 138px; height: 138px; margin: 0 auto;
+    background: var(--photo-bg);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+  }
+  .char .avatar svg { width: 100%; height: 100%; --ink: #2b2b33; --ink-soft: #55555f; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .char .name {
-    font-size: 1.02rem; line-height: 1.1; margin-top: 4px;
+    font-family: 'Caveat', cursive; font-weight: 700;
+    font-size: 1.32rem; line-height: 1; margin-top: 7px;
+    letter-spacing: 0.005em;
+    overflow-wrap: anywhere;
   }
-  .char .hint { font-size: 0.72rem; color: var(--ink-soft); line-height: 1.15; }
-  .char.spotlit { transform: scale(1.1); z-index: 7; box-shadow: 0 0 0 4px var(--marker-orange), 3px 4px 0 var(--sticky-shadow); }
+  .char .hint {
+    font-size: 0.74rem; color: #6a6a72; line-height: 1.2; margin-top: 3px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .char.spotlit { transform: rotate(0deg) scale(1.1); z-index: 7; box-shadow: 0 0 0 4px var(--marker-orange), var(--lift-hi); }
   .char.dimmed { opacity: 0.25; }
   .char.pop-in { animation: pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
   @keyframes pop { from { transform: scale(0.2) rotate(-8deg); opacity: 0; } }
   .char.hidden-char {
-    border-style: dashed;
+    outline: 2px dashed var(--ink-soft); outline-offset: -5px;
     opacity: 0.62;
     cursor: default;
-    background: var(--locked-paper);
+    background: var(--locked-paper); color: var(--ink-soft);
+    box-shadow: none;
   }
+  .char.hidden-char .avatar { background: transparent; box-shadow: none; }
+  .char.hidden-char .avatar svg { --ink: inherit; }
   .char.hidden-char::before { background: radial-gradient(circle at 35% 30%, #cfcfcf, #8f8f8f 65%); }
-  .char.hidden-char:hover { transform: none; }
+  .char.hidden-char:hover { transform: rotate(var(--tilt, 0deg)); box-shadow: none; }
   .char.hidden-char .name { color: var(--ink-soft); }
 
   /* ── Story cards (стикеры) ───────────────── */
@@ -184,8 +231,9 @@
     position: absolute; z-index: 3;
     width: 400px; min-height: 200px;
     background: var(--sticky);
-    padding: 14px 16px 12px;
-    box-shadow: 4px 6px 8px var(--sticky-shadow);
+    padding: 16px 18px 14px;
+    box-shadow: 0 1px 1px var(--sticky-shadow), 3px 10px 14px -6px var(--sticky-shadow);
+    background-image: linear-gradient(175deg, rgba(255,255,255,0.18), transparent 40%);
     cursor: pointer;
     transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     border-radius: 2px;
@@ -222,10 +270,22 @@
     font-size: 1.7rem; font-weight: 700; line-height: 1.05;
     margin: 2px 0 6px;
   }
-  .story .teaser { font-size: 0.98rem; line-height: 1.3; }
+  .story .teaser { font-size: 1rem; line-height: 1.38; }
   .story .more {
     margin-top: 8px; font-size: 0.85rem; color: var(--marker-blue);
   }
+  .story .cast-strip { display: flex; align-items: center; margin-top: 10px; padding-left: 4px; }
+  .story .cast-strip .mini {
+    width: 34px; height: 34px; margin-left: -6px;
+    background: var(--polaroid); padding: 2px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    overflow: hidden; flex: none;
+  }
+  .story .cast-strip .mini:first-child { margin-left: 0; }
+  .story .cast-strip .mini img, .story .cast-strip .mini svg { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--photo-bg); --ink: #2b2b33; }
+  .story .cast-strip .more-cast { font-size: 0.85rem; color: var(--ink-soft); margin-left: 6px; }
+  .story .cast-strip .more { margin: 0 0 0 auto; }
   .story.locked {
     background: var(--locked-paper);
     color: var(--ink-soft);
@@ -238,11 +298,16 @@
   }
   .story.locked .lockface span { font-size: 0.92rem; line-height: 1.25; }
   .story.frontier { outline: 4px dashed var(--marker-red); outline-offset: 5px; }
+  .story.finished { outline-color: var(--marker-green); }
+  .story.finished .listen-here { color: var(--marker-green); }
   .story .listen-here {
     position: absolute; bottom: -18px; right: 10px;
     font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700;
     color: var(--marker-red);
     transform: rotate(-3deg);
+    background: var(--board-bg);
+    padding: 0 0.4rem;
+    border-radius: 6px;
   }
   .unlock-btn {
     margin-top: 10px;
@@ -298,8 +363,9 @@
     color: var(--ink);
     border: 3px solid var(--ink);
     border-radius: 12px 255px 15px 225px / 125px 15px 255px 12px;
-    width: min(680px, 100%);
-    padding: 1.5rem 1.6rem 1.4rem;
+    width: min(700px, 100%);
+    padding: 1.7rem 1.9rem 1.5rem;
+    font-size: 1.05rem;
     position: relative;
     box-shadow: 6px 8px 0 var(--sticky-shadow);
     animation: modal-in 0.25s cubic-bezier(0.3, 1.3, 0.5, 1);
@@ -311,9 +377,9 @@
     background: none; border: none; color: var(--marker-red); cursor: pointer;
   }
   .modal .where { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); }
-  .modal h2 { font-family: 'Caveat', cursive; font-size: 2.2rem; font-weight: 700; line-height: 1.05; margin: 0.1rem 0 0.7rem; }
-  .modal ul { list-style: none; display: grid; gap: 0.55rem; margin-bottom: 0.9rem; }
-  .modal ul li { padding-left: 1.4rem; position: relative; line-height: 1.35; }
+  .modal h2 { font-family: 'Caveat', cursive; font-size: clamp(2rem, 6vw, 2.5rem); font-weight: 700; line-height: 1; margin: 0.15rem 0 0.9rem; text-wrap: balance; }
+  .modal ul { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 1.1rem; }
+  .modal ul li { padding-left: 1.5rem; position: relative; line-height: 1.5; }
   .modal ul li::before { content: "✦"; position: absolute; left: 0.1rem; color: var(--marker-red); }
   .modal .section-label {
     font-family: 'Caveat', cursive; font-size: 1.35rem; font-weight: 700;
@@ -321,21 +387,45 @@
   }
   .cast-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip {
-    font-family: 'Neucha', cursive; font-size: 0.92rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'Neucha', cursive; font-size: 0.95rem;
     color: var(--ink);
     border: 2px solid var(--ink);
     background: var(--board-bg);
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    padding: 0.1rem 0.6rem;
+    padding: 0.15rem 0.7rem 0.15rem 0.2rem;
     cursor: pointer;
+    transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
   }
+  .chip:hover { transform: translateY(-1px) rotate(-1deg); }
+  .chip .chip-face { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--photo-bg); flex: none; }
+  .chip .chip-face img, .chip .chip-face svg { width: 100%; height: 100%; object-fit: cover; display: block; --ink: #2b2b33; }
   .chip.new { border-color: var(--marker-red); color: var(--marker-red); }
   .chip.new::after { content: " ★"; }
-  .modal .char-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
-  .modal .char-head .avatar { width: 110px; height: 110px; flex: none; }
-  .modal .char-head .avatar svg { width: 100%; height: 100%; }
-  .modal .bio { line-height: 1.4; margin-bottom: 0.9rem; }
-  .motive { border-left: 4px solid var(--marker-orange); padding: 0.15rem 0 0.15rem 0.8rem; margin-bottom: 0.6rem; }
+  .modal .char-head { display: flex; gap: 1.4rem; align-items: center; margin-bottom: 1.1rem; }
+  .modal .char-head .polaroid {
+    flex: none; position: relative;
+    background: var(--polaroid);
+    padding: 10px 10px 30px;
+    box-shadow: var(--lift-hi);
+    transform: rotate(-3deg);
+  }
+  .modal .char-head .polaroid::before { /* скотч */
+    content: ""; position: absolute; top: -11px; left: 50%;
+    width: 74px; height: 22px; margin-left: -37px;
+    background: var(--tape);
+    transform: rotate(4deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  }
+  .modal .char-head .avatar { width: 172px; height: 172px; background: var(--photo-bg); overflow: hidden; }
+  .modal .char-head .avatar svg { width: 100%; height: 100%; --ink: #2b2b33; --ink-soft: #55555f; }
+  .modal .char-head .caption {
+    position: absolute; left: 0; right: 0; bottom: 4px;
+    font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.15rem; color: var(--polaroid-ink);
+    text-align: center;
+  }
+  .modal .bio { line-height: 1.55; margin-bottom: 1.1rem; }
+  .motive { border-left: 4px solid var(--marker-orange); padding: 0.3rem 0.4rem 0.3rem 0.9rem; margin-bottom: 0.65rem; line-height: 1.5; border-radius: 0 8px 8px 0; }
   .motive .at { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
   .motive.latest { border-left-color: var(--marker-red); background: color-mix(in srgb, var(--marker-red) 8%, transparent); }
   .modal .foot-note { font-size: 0.85rem; color: var(--ink-soft); }
@@ -344,20 +434,30 @@
     * { animation: none !important; transition: none !important; }
   }
   @media (max-width: 640px) {
+    .topbar { gap: 0.4rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+    .topbar h1 .long { display: none; }
     .topbar .progress { display: none; }
-    .legend { font-size: 0.75rem; }
+    .tool-btn { min-width: 2.5rem; min-height: 2.4rem; }
+    .legend { font-size: 0.8rem; left: 0.6rem; bottom: max(0.6rem, env(safe-area-inset-bottom)); padding: 0.35rem 0.75rem; }
+    .zoombar { right: 0.6rem; bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+    .zoombar .tool-btn { width: 2.7rem; height: 2.7rem; }
+    .modal-veil { padding: 3.6rem 0.5rem 1rem; }
+    .modal { padding: 1.5rem 1.15rem 1.2rem; font-size: 1rem; border-radius: 10px 60px 12px 50px / 50px 12px 60px 10px; }
+    .modal .char-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .modal .char-head .avatar { width: 150px; height: 150px; }
+    .modal .close { top: 0.3rem; right: 0.5rem; }
   }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <h1>«Война и мир» · доска расследования</h1>
+  <h1>«Война и мир»<span class="long"><span class="dot">·</span>доска расследования</span></h1>
   <span class="progress" id="progressLabel"></span>
   <span class="spacer"></span>
   <button class="tool-btn" id="helpBtn" title="Как пользоваться">?</button>
   <button class="tool-btn" id="themeBtn" title="Тема">🌙</button>
-  <button class="tool-btn" id="resetBtn" title="Сбросить прогресс">↺</button>
+  <button class="tool-btn" id="resetBtn" title="Открыть всё прочитанное">↺</button>
 </header>
 
 <div class="viewport" id="viewport">
@@ -1599,7 +1699,7 @@ const CLUSTERS = [
   { label: "Безуховы", x: 1480, y: 80 }, { label: "Ростовы и близкие", x: 2450, y: 80 },
   { label: "Болконские", x: 280, y: 730 }, { label: "Война", x: 1040, y: 730 }
 ];
-const CHAR_W = 156, CHAR_H = 175;
+const CHAR_W = 156, CHAR_H = 212;
 const STORY_W = 400, STORY_H = 210;
 const PER_ROW = 6, STORY_X0 = 150, STORY_Y0 = 1440, STORY_DX = 530, STORY_DY = 300;
 const BOARD_W = 3400;
@@ -1702,10 +1802,22 @@ function doodleSVG(d, seed) {
   return `<svg viewBox="0 0 ${S} ${S+8}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${p.join("")}</svg>`;
 }
 
+/* ═════════════ ПОРТРЕТЫ ═════════════ */
+/* аниме-портреты (wp-portraits/<id>.webp); кого нет в списке — рисуем дудлом */
+const PORTRAITS = new Set(["ahrosimova", "anatole", "andrei", "anna_m", "bazdeev", "berg", "boris", "bourienne", "denisov", "dolokhov", "dyadyushka", "helen", "ilya", "ippolit", "julie", "karataev", "katish", "kutuzov", "liza", "marya", "napoleon", "natalia_r", "natasha", "nikolai", "nikolenka", "old_bezukhov", "old_bolk", "petya", "pierre", "rambal", "rastopchin", "sherer", "sonya", "speransky", "tikhon", "tushin", "vasily", "vera"]);
+const doodleFor = id => doodleSVG(CHARACTERS[id].doodle, id.length * 7 + id.charCodeAt(0));
+function faceHTML(id, size) {
+  if (!PORTRAITS.has(id)) return doodleFor(id);
+  return `<img src="wp-portraits/${id}.webp" alt="" loading="lazy" decoding="async" width="${size || 192}" height="${size || 192}"
+    onerror="this.replaceWith(document.createRange().createContextualFragment(doodleFor('${id}')))">`;
+}
+/* лёгкий наклон каждой карточки, стабильный от id */
+const tiltFor = id => (((id.charCodeAt(0) * 31 + id.length * 17) % 7) - 3) * 0.7;
+
 /* ═════════════ СОСТОЯНИЕ ═════════════ */
 const LS_KEY = "wnp-board-progress";
 const LS_THEME = "wnp-board-theme";
-const INITIAL_UNLOCKED = 11; // первый том дочитан (до «Аустерлица» включительно)
+const INITIAL_UNLOCKED = NODES.length; // книга дочитана целиком (02.01.2027) — открыто всё
 let unlocked = (() => {
   const v = parseInt(localStorage.getItem(LS_KEY), 10);
   // сохранённый прогресс не может быть ниже дефолта — иначе старый localStorage прячет уже прочитанное
@@ -1757,10 +1869,12 @@ function render() {
     el.style.left = x + "px"; el.style.top = y + "px";
     if (isCharVisible(id)) {
       el.className = "char";
+      el.style.setProperty("--tilt", tiltFor(id) + "deg");
+      el.setAttribute("aria-label", "Досье: " + ch.name);
       const latest = [...ch.motives].reverse().find(m => isNodeOpen(m.node));
-      el.innerHTML = `<div class="avatar">${doodleSVG(ch.doodle, id.length * 7 + id.charCodeAt(0))}</div>
+      el.innerHTML = `<div class="avatar">${faceHTML(id)}</div>
         <div class="name">${ch.name}</div>
-        <div class="hint">${latest ? "→ " + latest.text.slice(0, 46) + (latest.text.length > 46 ? "…" : "") : ""}</div>`;
+        <div class="hint">${latest ? "→ " + latest.text : ""}</div>`;
       el.addEventListener("click", () => openChar(id));
     } else {
       // силуэт: имя не раскрываем, но говорим, где персонаж появится
@@ -1789,10 +1903,13 @@ function render() {
       el.innerHTML = `<div class="step">${i + 1}</div>
         <div class="where">${n.part}</div><h3>${n.title}</h3>
         <div class="teaser">${n.teaser}</div>
-        <div class="more">открыть конспект →</div>`;
+        <div class="cast-strip">${castStrip(n)}<span class="more">конспект →</span></div>`;
       if (i === unlocked - 1) {
         el.classList.add("frontier");
-        el.innerHTML += `<div class="listen-here">🎧 ты здесь</div>`;
+        if (unlocked === NODES.length) {
+          el.classList.add("finished");
+          el.innerHTML += `<div class="listen-here">🏁 дочитано!</div>`;
+        } else el.innerHTML += `<div class="listen-here">🎧 ты здесь</div>`;
       }
       el.addEventListener("click", () => openStory(n.id));
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStory(n.id); } });
@@ -1814,6 +1931,12 @@ function render() {
 
   drawStrings();
   updateProgress();
+}
+
+function castStrip(n) {
+  const cast = n.cast.filter(isCharVisible), MAX = 7;
+  return cast.slice(0, MAX).map(c => `<span class="mini" title="${CHARACTERS[c].name}">${faceHTML(c, 64)}</span>`).join("")
+    + (cast.length > MAX ? `<span class="more-cast">+${cast.length - MAX}</span>` : "");
 }
 
 function drawStrings() {
@@ -1886,7 +2009,7 @@ function openStory(id) {
     <ul>${n.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
     <div class="section-label">Действующие лица</div>
     <div class="cast-chips">${n.cast.filter(isCharVisible).map(c =>
-      `<button class="chip${newChars.has(c) ? " new" : ""}" data-char="${c}">${CHARACTERS[c].name}</button>`).join("")}</div>
+      `<button class="chip${newChars.has(c) ? " new" : ""}" data-char="${c}"><span class="chip-face">${faceHTML(c, 64)}</span>${CHARACTERS[c].name}</button>`).join("")}</div>
     <p class="foot-note" style="margin-top:0.8rem">★ — персонаж впервые появляется здесь. Нажми на имя — откроется досье.</p>`;
   openVeil();
 }
@@ -1897,7 +2020,7 @@ function openChar(id) {
   modalBox.innerHTML = `
     <button class="close" aria-label="Закрыть">✕</button>
     <div class="char-head">
-      <div class="avatar">${doodleSVG(ch.doodle, id.length * 7 + id.charCodeAt(0))}</div>
+      <div class="polaroid"><div class="avatar">${faceHTML(id, 384)}</div><div class="caption">${ch.name.split(" ").slice(-1)[0]}</div></div>
       <div><div class="where">${ch.group}</div><h2 style="margin:0">${ch.name}</h2></div>
     </div>
     <p class="bio">${ch.bio}</p>
@@ -1915,12 +2038,12 @@ function openHelp() {
     <ul>
       <li>Доска двигается: тяни мышкой или пальцем, кнопки + / − — масштаб.</li>
       <li>Жёлтые стикеры внизу — сюжет по порядку, ряд за рядом слева направо. Открытые можно читать, на 🔒 спойлеров нет.</li>
-      <li>Дослушал до закрытого стикера — жми «Прослушал — открыть ✓»: появятся конспект, новые персонажи и ниточки.</li>
+      <li>Книга дочитана — открыты все эпизоды, персонажи и ниточки.</li>
       <li>Карточки с портретами — досье персонажей: кто такой, приметы и как меняется его мотивация.</li>
       <li>Клик по стикеру подсвечивает его участников на доске.</li>
-      <li>Прогресс хранится в этом браузере (localStorage). ↺ — вернуть к прочитанному.</li>
+      <li>↺ — снова открыть всё, если что-то закрылось.</li>
     </ul>
-    <p class="foot-note">Сейчас открыто ${unlocked} из ${NODES.length} эпизодов — до «${NODES[unlocked - 1].title}».</p>`;
+    <p class="foot-note">${unlocked === NODES.length ? `Открыты все ${NODES.length} эпизодов — книга дочитана.` : `Сейчас открыто ${unlocked} из ${NODES.length} эпизодов — до «${NODES[unlocked - 1].title}».`}</p>`;
   openVeil();
 }
 
@@ -1936,8 +2059,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeVeil();
 
 /* ═════════════ ПРОГРЕСС ═════════════ */
 function updateProgress() {
-  document.getElementById("progressLabel").textContent =
-    `открыто ${unlocked} / ${NODES.length} · ${NODES[unlocked - 1].part.replace(/ · гл.*$/, "")}`;
+  document.getElementById("progressLabel").textContent = unlocked === NODES.length
+    ? `✓ дочитано · ${NODES.length} эпизодов`
+    : `открыто ${unlocked} / ${NODES.length} · ${NODES[unlocked - 1].part.replace(/ · гл.*$/, "")}`;
 }
 
 function unlockNext() {
@@ -1954,7 +2078,7 @@ function unlockNext() {
 }
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (confirm("Сбросить прогресс до прочитанного (конец первого тома)?")) {
+  if (confirm("Вернуть доску к прочитанному (открыть все эпизоды)?")) {
     unlocked = INITIAL_UNLOCKED; localStorage.setItem(LS_KEY, INITIAL_UNLOCKED); render(); scrollToFrontier();
   }
 });
@@ -2032,6 +2156,7 @@ document.getElementById("legendTitle").addEventListener("click", () =>
 if (window.innerWidth < 700) document.getElementById("legend").classList.add("collapsed");
 
 function scrollToFrontier() {
+  if (unlocked === NODES.length) { viewport.scrollLeft = 0; viewport.scrollTop = 0; return; } // всё прочитано — начинаем с героев
   const [x, y] = storyCenter(unlocked - 1);
   viewport.scrollLeft = x * zoom - viewport.clientWidth / 2;
   viewport.scrollTop = y * zoom - viewport.clientHeight / 2;
