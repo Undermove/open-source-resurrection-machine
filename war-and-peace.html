@@ -2,488 +2,559 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Война и мир — доска расследования</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Война и мир — штабная карта героев и событий</title>
+<meta name="theme-color" content="#efe2c2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Neucha&display=swap" rel="stylesheet">
+<!-- Old Standard TT — русский книжный шрифт XIX века; грузится асинхронно, текст виден сразу (swap) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <style>
   :root {
-    --board-bg: #fdfdf8;
-    --board-grid: rgba(90, 120, 160, 0.10);
-    --ink: #2b2b33;
-    --ink-soft: #55555f;
-    --marker-red: #c93a3a;
-    --marker-blue: #2f6fba;
-    --marker-green: #3a8f5d;
-    --marker-orange: #d07b2c;
-    --sticky: #fff5a8;
-    --sticky-shadow: rgba(120, 100, 20, 0.25);
-    --card-paper: #ffffff;
-    --card-border: #2b2b33;
-    --locked-paper: #ecece4;
-    --pin: #d23b3b;
-    --modal-bg: rgba(30, 30, 40, 0.45);
-    --tray-bg: rgba(253, 253, 248, 0.92);
-    --polaroid: #fffdf7;
-    --polaroid-ink: #2b2b33;
-    --photo-bg: #efe9da;
-    --tape: rgba(246, 226, 150, 0.78);
-    --lift: 0 1px 1px rgba(40, 30, 10, 0.10), 0 6px 14px -4px rgba(40, 30, 10, 0.28);
-    --lift-hi: 0 2px 2px rgba(40, 30, 10, 0.12), 0 16px 28px -8px rgba(40, 30, 10, 0.38);
+    --table: #4a3a28;
+    --paper: #efe2c2;
+    --paper-2: #f6ecd4;
+    --card-paper: #f6ecd4;
+    --ink: #2e2217;
+    --ink-soft: #6b5840;
+    --rule: #5b4630;
+    --crimson: #9a2a1c;
+    --prussian: #2c4d78;
+    --sage: #4d6a2e;
+    --ochre: #a2661c;
+    --violet: #5f4676;
+    --gilt: #c29a4e;
+    /* цвета томов — как акварельная раскраска карт */
+    --v1: #2f5481;
+    --v2: #4f6d2c;
+    --v3: #9a2a1c;
+    --v4: #93601c;
+    --v5: #5f4676;
+    --wash: 11%;
+    --photo-bg: #e9dbb8;
+    --veil: rgba(40, 28, 14, 0.55);
+    --lift: 0 1px 1px rgba(60, 40, 10, 0.18), 0 5px 12px -5px rgba(60, 40, 10, 0.35);
+    --lift-hi: 0 2px 2px rgba(60, 40, 10, 0.2), 0 14px 26px -8px rgba(60, 40, 10, 0.45);
+    --serif: 'Old Standard TT', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   [data-theme="dark"] {
-    --board-bg: #22312b;
-    --board-grid: rgba(255, 255, 255, 0.05);
-    --ink: #f0ead8;
-    --ink-soft: #c9c2ad;
-    --marker-red: #ff8f7e;
-    --marker-blue: #8ec1ff;
-    --marker-green: #93d9ae;
-    --marker-orange: #ffc177;
-    --sticky: #4a4632;
-    --sticky-shadow: rgba(0, 0, 0, 0.5);
-    --card-paper: #2d3d36;
-    --card-border: #f0ead8;
-    --locked-paper: #283530;
-    --pin: #ff6f5e;
-    --modal-bg: rgba(0, 0, 0, 0.6);
-    --tray-bg: rgba(34, 49, 43, 0.92);
-    --polaroid: #ece6d4;
-    --polaroid-ink: #2b2b33;
-    --photo-bg: #d9d1bb;
-    --tape: rgba(240, 234, 216, 0.32);
-    --lift: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 16px -4px rgba(0, 0, 0, 0.55);
-    --lift-hi: 0 2px 2px rgba(0, 0, 0, 0.35), 0 18px 30px -8px rgba(0, 0, 0, 0.65);
-  }
-  /* меловая пыль на тёмной доске */
-  [data-theme="dark"] .viewport {
-    background-image:
-      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.045), transparent 55%),
-      radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.035), transparent 50%),
-      linear-gradient(var(--board-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--board-grid) 1px, transparent 1px);
+    /* карта ночью, при свече */
+    --table: #14100b;
+    --paper: #2b2219;
+    --paper-2: #362b20;
+    --card-paper: #362b20;
+    --ink: #eddcb6;
+    --ink-soft: #bba78a;
+    --rule: #c9ad7f;
+    --crimson: #ec8a74;
+    --prussian: #93b6e6;
+    --sage: #a9c785;
+    --ochre: #e3b16a;
+    --violet: #c3a6e0;
+    --gilt: #b08a45;
+    --v1: #86a9dc;
+    --v2: #a2c47c;
+    --v3: #ea8a73;
+    --v4: #deaa5f;
+    --v5: #c0a2de;
+    --wash: 14%;
+    --photo-bg: #d9c9a4;
+    --veil: rgba(0, 0, 0, 0.62);
+    --lift: 0 1px 1px rgba(0, 0, 0, 0.4), 0 6px 14px -5px rgba(0, 0, 0, 0.6);
+    --lift-hi: 0 2px 2px rgba(0, 0, 0, 0.45), 0 16px 28px -8px rgba(0, 0, 0, 0.7);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html, body { height: 100%; overscroll-behavior: none; }
-
   body {
-    font-family: 'Neucha', 'Comic Sans MS', cursive;
+    font-family: var(--serif);
     color: var(--ink);
-    background: var(--board-bg);
+    background: var(--table);
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
   }
+  button { font-family: inherit; }
 
-  /* ── Top bar ─────────────────────────────── */
+  /* ── Верхняя планка ──────────────────────── */
   .topbar {
     position: fixed; inset: 0 0 auto 0; z-index: 40;
-    display: flex; align-items: center; gap: 0.55rem;
-    padding: 0.55rem max(1rem, env(safe-area-inset-right)) 0.55rem max(1rem, env(safe-area-inset-left));
-    background: var(--tray-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 2px solid var(--ink);
-    box-shadow: 0 4px 14px -10px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: calc(0.45rem + env(safe-area-inset-top)) max(0.9rem, env(safe-area-inset-right)) 0.45rem max(0.9rem, env(safe-area-inset-left));
+    background: var(--paper-2) var(--noise);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 3px 0 -1px var(--paper-2), 0 4px 0 -1px var(--rule), 0 8px 16px -10px rgba(0,0,0,0.6);
   }
   .topbar h1 {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(1.25rem, 4vw, 1.8rem);
+    font-size: clamp(1.1rem, 3.6vw, 1.45rem);
     font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
+    line-height: 1.05;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: 0.01em;
   }
-  .topbar h1 .dot { color: var(--marker-red); margin: 0 0.15em; }
+  .topbar h1 .long { font-weight: 400; font-style: italic; color: var(--ink-soft); }
+  .topbar h1 .dot { color: var(--crimson); margin: 0 0.3em; }
   .topbar .progress {
-    font-size: 0.88rem; color: var(--ink-soft); white-space: nowrap;
-    padding: 0.05rem 0.6rem;
-    border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 60%, transparent);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    font-size: 0.85rem; font-style: italic; color: var(--ink-soft); white-space: nowrap;
+    padding: 0.05rem 0.6rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
   }
   .topbar .spacer { flex: 1; }
   .tool-btn {
-    font-family: 'Neucha', cursive;
-    font-size: 1rem;
+    font-size: 1.05rem; line-height: 1;
     color: var(--ink);
-    background: var(--card-paper);
-    border: 2px solid var(--ink);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    min-width: 2.3rem; min-height: 2.1rem;
-    padding: 0.15rem 0.65rem;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    box-shadow: inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px color-mix(in srgb, var(--rule) 55%, transparent), 0 1px 2px rgba(0,0,0,0.25);
+    border-radius: 3px;
+    min-width: 2.4rem; min-height: 2.3rem;
+    padding: 0.2rem 0.6rem;
     cursor: pointer;
-    box-shadow: 2px 2px 0 var(--sticky-shadow);
-    transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+    touch-action: manipulation;
+    transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.12s;
   }
-  .tool-btn:hover { transform: scale(1.06) rotate(-1deg); }
-  .tool-btn:active { transform: scale(0.95); }
-  .tool-btn:focus-visible { outline: 3px dashed var(--marker-blue); outline-offset: 2px; }
+  .tool-btn:hover { background: color-mix(in srgb, var(--gilt) 18%, var(--paper-2)); }
+  .tool-btn:active { transform: scale(0.94); }
+  .tool-btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
 
-  /* ── Board viewport ──────────────────────── */
+  /* ── Вьюпорт: стол, на нём лист карты ─────── */
   .viewport {
     position: fixed; inset: 0;
-    top: var(--topbar-h, 52px); /* уточняется из JS по факту */
+    top: var(--topbar-h, 52px);
     overflow: auto;
     cursor: grab;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y; /* pinch обрабатываем сами */
-    /* клетка живёт на вьюпорте, чтобы покрывать весь экран при любом зуме;
-       шаг клетки подстраивается под зум в applyZoom() */
-    background-color: var(--board-bg);
-    background-image:
-      linear-gradient(var(--board-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--board-grid) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-attachment: local;
+    touch-action: pan-x pan-y; /* щипок обрабатываем сами, нативный зум страницы выключен */
+    overscroll-behavior: contain;
+    background: var(--table);
+    scrollbar-width: thin;
   }
   .viewport.dragging { cursor: grabbing; }
-  .zoomwrap { transform-origin: 0 0; }
+  /* распорка: задаёт область прокрутки под текущий масштаб */
+  .sizer { position: relative; overflow: hidden; margin: 0 auto; }
   .board {
-    position: relative;
-    width: 3400px; /* высота выставляется из JS по числу эпизодов */
+    position: absolute; left: 0; top: 0;
+    transform-origin: 0 0;
+    width: 3400px; /* высота — из JS */
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 900px 600px at 8% 4%, rgba(140, 90, 30, 0.10), transparent 70%),
+      radial-gradient(ellipse 700px 500px at 92% 30%, rgba(140, 90, 30, 0.09), transparent 70%),
+      radial-gradient(ellipse 1100px 800px at 30% 62%, rgba(140, 90, 30, 0.07), transparent 70%),
+      radial-gradient(ellipse 800px 700px at 85% 88%, rgba(140, 90, 30, 0.09), transparent 70%),
+      radial-gradient(circle 120px at 71% 12%, rgba(120, 70, 20, 0.08), transparent 70%),
+      radial-gradient(circle 90px at 18% 44%, rgba(120, 70, 20, 0.07), transparent 70%),
+      linear-gradient(color-mix(in srgb, var(--rule) 16%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--rule) 16%, transparent) 1px, transparent 1px),
+      var(--noise);
+    background-size: auto, auto, auto, auto, auto, auto, 200px 200px, 200px 200px, 240px 240px;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 100px 100px, 100px 100px, 0 0;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.3), 0 30px 80px rgba(0,0,0,0.55);
   }
+  .board.previewing { will-change: transform; }
+
+  /* рамка карты: тонкая линия + полоса «градусной» разметки */
+  .neat { position: absolute; pointer-events: none; z-index: 0; }
+  .neat.frame { inset: 22px; border: 2px solid var(--rule); }
+  .neat.frame::after { content: ""; position: absolute; inset: 20px; border: 1px solid var(--rule); }
+  .neat.t, .neat.b { left: 30px; right: 30px; height: 10px; background: repeating-linear-gradient(90deg, var(--rule) 0 100px, transparent 100px 200px); border: 1px solid var(--rule); }
+  .neat.t { top: 30px; } .neat.b { bottom: 30px; }
+  .neat.l, .neat.r { top: 30px; bottom: 30px; width: 10px; background: repeating-linear-gradient(180deg, var(--rule) 0 100px, transparent 100px 200px); border: 1px solid var(--rule); }
+  .neat.l { left: 30px; } .neat.r { right: 30px; }
 
   svg.strings {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     pointer-events: none;
     z-index: 1;
+    overflow: visible;
   }
 
-  /* ── Cluster labels ──────────────────────── */
-  .cluster-label {
-    position: absolute; z-index: 2;
-    font-family: 'Caveat', cursive;
-    font-size: 2.2rem; font-weight: 700;
-    letter-spacing: 0.04em;
-    transform: rotate(-2deg);
-    border-bottom: 4px solid var(--marker-blue);
-    padding: 0 0.4rem 0.1rem;
+  /* ── Картуш с названием ─────────────────── */
+  .cartouche {
+    position: absolute; z-index: 2; left: 1150px; top: 64px; width: 1100px;
+    padding: 26px 40px 24px;
+    text-align: center;
+    background: var(--paper-2);
+    border: 2px solid var(--rule);
+    box-shadow: inset 0 0 0 6px var(--paper-2), inset 0 0 0 7px var(--rule), inset 0 0 0 11px var(--paper-2), inset 0 0 0 12px color-mix(in srgb, var(--rule) 60%, transparent), var(--lift);
     pointer-events: none;
   }
-  .cluster-label.small { font-size: 1.5rem; border-bottom-width: 3px; }
+  .cartouche .pre { font-size: 20px; letter-spacing: 0.5em; text-transform: uppercase; color: var(--ink-soft); }
+  .cartouche .title { font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: 0.06em; margin: 8px 0 6px; }
+  .cartouche .title .amp { font-style: italic; font-weight: 400; color: var(--crimson); }
+  .cartouche .sub { font-size: 30px; font-style: italic; }
+  .cartouche .years { margin-top: 10px; font-size: 24px; letter-spacing: 0.3em; color: var(--crimson); }
+  .cartouche .years::before, .cartouche .years::after { content: "—— ❦ ——"; letter-spacing: 0; margin: 0 18px; color: var(--ink-soft); font-size: 18px; vertical-align: 3px; }
+  .compass { position: absolute; z-index: 2; left: 3070px; top: 60px; width: 230px; height: 230px; pointer-events: none; }
+  .scalebar { position: absolute; z-index: 2; left: 110px; top: 110px; pointer-events: none; font-size: 18px; }
+  .scalebar .bar { display: flex; margin: 8px 0 4px; border: 1px solid var(--rule); width: 400px; height: 12px; }
+  .scalebar .bar i { flex: 1; } .scalebar .bar i:nth-child(odd) { background: var(--rule); }
+  .scalebar .ticks { display: flex; justify-content: space-between; width: 410px; margin-left: -5px; font-size: 15px; color: var(--ink-soft); }
+  .scalebar .cap { font-style: italic; letter-spacing: 0.04em; }
+  .section-rule {
+    position: absolute; z-index: 2; left: 60px; right: 60px;
+    display: flex; align-items: center; gap: 30px;
+    font-size: 30px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--ink);
+    pointer-events: none;
+  }
+  .section-rule::before, .section-rule::after { content: ""; flex: 1; height: 5px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 
-  /* ── Character cards: полароиды на кнопке ─ */
+  /* ── Губернии-семьи ─────────────────────── */
+  .province-label {
+    position: absolute; z-index: 2;
+    transform: translateX(-50%);
+    font-size: 30px; letter-spacing: 0.42em; text-transform: uppercase; white-space: nowrap;
+    color: var(--pc);
+    padding: 0 14px;
+    background: var(--paper);
+    pointer-events: none;
+  }
+  .province-label small { display: block; text-align: center; font-size: 17px; letter-spacing: 0.1em; text-transform: none; font-style: italic; color: var(--ink-soft); }
+
+  /* ── Досье: гравюрные карточки ────────────── */
   .char {
     position: absolute; z-index: 3;
     width: 156px;
-    font: inherit; color: var(--polaroid-ink);
-    background: var(--polaroid);
-    border: none;
-    border-radius: 3px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
     padding: 9px 9px 8px;
     text-align: center;
     cursor: pointer;
-    box-shadow: var(--lift);
-    transform: rotate(var(--tilt, 0deg));
+    box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px color-mix(in srgb, var(--rule) 55%, transparent), var(--lift);
     transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
   }
-  .char:hover { transform: rotate(0deg) scale(1.06) translateY(-3px); box-shadow: var(--lift-hi); z-index: 6; }
-  .char:focus-visible { outline: 3px dashed var(--marker-blue); outline-offset: 4px; }
-  .char::before { /* канцелярская кнопка */
-    content: "";
-    position: absolute; top: -7px; left: 50%; z-index: 2;
-    width: 16px; height: 16px; margin-left: -8px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffb0a4, var(--pin) 60%, #8d1f1f);
-    box-shadow: 1px 3px 3px rgba(0,0,0,0.4);
-  }
+  .char:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px color-mix(in srgb, var(--rule) 55%, transparent), var(--lift-hi); z-index: 6; }
+  .char:focus-visible { outline: 2px solid var(--crimson); outline-offset: 4px; }
   .char .avatar {
-    width: 138px; height: 138px; margin: 0 auto;
+    position: relative;
+    width: 136px; height: 136px; margin: 2px auto 0;
     background: var(--photo-bg);
+    border: 1px solid var(--rule);
+    outline: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); outline-offset: 2px;
     overflow: hidden;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
   }
-  .char .avatar svg { width: 100%; height: 100%; --ink: #2b2b33; --ink-soft: #55555f; }
+  .avatar svg { width: 100%; height: 100%; --ink: #2e2217; --ink-soft: #6b5840; --card-paper: #f6ecd4; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .char .two-ages {
+    position: absolute; right: 0; bottom: 0;
+    font-size: 11px; letter-spacing: 0.04em; line-height: 1;
+    color: #f6ecd4; background: rgba(46, 34, 23, 0.78);
+    padding: 3px 5px 3px 6px;
+  }
   .char .name {
-    font-family: 'Caveat', cursive; font-weight: 700;
-    font-size: 1.32rem; line-height: 1; margin-top: 7px;
-    letter-spacing: 0.005em;
+    font-weight: 700;
+    font-size: 1.02rem; line-height: 1.08; margin-top: 8px;
     overflow-wrap: anywhere;
   }
   .char .hint {
-    font-size: 0.74rem; color: #6a6a72; line-height: 1.2; margin-top: 3px;
+    font-size: 0.74rem; font-style: italic; color: var(--ink-soft); line-height: 1.22; margin-top: 3px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .char.spotlit { transform: rotate(0deg) scale(1.1); z-index: 7; box-shadow: 0 0 0 4px var(--marker-orange), var(--lift-hi); }
-  .char.dimmed { opacity: 0.25; }
+  .char.spotlit { transform: scale(1.08); z-index: 7; box-shadow: 0 0 0 3px var(--crimson), var(--lift-hi); }
+  .char.dimmed { opacity: 0.28; }
   .char.pop-in { animation: pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
-  @keyframes pop { from { transform: scale(0.2) rotate(-8deg); opacity: 0; } }
-  .char.hidden-char {
-    outline: 2px dashed var(--ink-soft); outline-offset: -5px;
-    opacity: 0.62;
-    cursor: default;
-    background: var(--locked-paper); color: var(--ink-soft);
-    box-shadow: none;
-  }
-  .char.hidden-char .avatar { background: transparent; box-shadow: none; }
-  .char.hidden-char .avatar svg { --ink: inherit; }
-  .char.hidden-char::before { background: radial-gradient(circle at 35% 30%, #cfcfcf, #8f8f8f 65%); }
-  .char.hidden-char:hover { transform: rotate(var(--tilt, 0deg)); box-shadow: none; }
+  @keyframes pop { from { transform: scale(0.2); opacity: 0; } }
+  .char.hidden-char { opacity: 0.6; cursor: default; box-shadow: none; border-style: dashed; }
+  .char.hidden-char:hover { transform: none; }
+  .char.hidden-char .avatar { background: transparent; }
   .char.hidden-char .name { color: var(--ink-soft); }
 
-  /* ── Story cards (стикеры) ───────────────── */
+  /* ── Полосы томов ──────────────────────── */
+  .vol-band {
+    position: absolute; z-index: 0;
+    left: 60px; right: 60px;
+    background: color-mix(in srgb, var(--vc) var(--wash), transparent);
+    border-top: 1px solid color-mix(in srgb, var(--vc) 55%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--vc) 55%, transparent);
+    pointer-events: none;
+  }
+  .vol-band::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--vc); }
+  .vol-band::after { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 3px; background: var(--vc); opacity: 0.6; }
+  .vol-head {
+    position: absolute; z-index: 2;
+    width: 330px;
+    text-align: center;
+    color: var(--vc);
+    pointer-events: none;
+  }
+  .vol-head .vol-word { font-size: 24px; letter-spacing: 0.55em; text-transform: uppercase; margin-left: 0.55em; }
+  .vol-head .vol-num { font-size: 150px; font-weight: 700; line-height: 0.95; }
+  .vol-head .vol-num.word { font-size: 58px; line-height: 1.5; letter-spacing: 0.12em; }
+  .vol-head .vol-years {
+    display: inline-block; margin-top: 6px;
+    font-size: 40px; font-weight: 700; color: var(--ink);
+    border-top: 1px solid var(--vc); border-bottom: 1px solid var(--vc);
+    padding: 2px 14px;
+  }
+  .vol-head .vol-cap { margin-top: 12px; font-size: 21px; font-style: italic; line-height: 1.3; color: var(--ink-soft); }
+  .part-label {
+    position: absolute; z-index: 2;
+    font-size: 19px; white-space: nowrap;
+    color: var(--vc);
+    pointer-events: none;
+  }
+  .part-label b { font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 17px; }
+  .part-label i { color: var(--ink-soft); }
+  .part-label::before { content: "⚑ "; }
+
+  /* ── Эпизоды: депеши ───────────────────── */
   .story {
     position: absolute; z-index: 3;
     width: 400px; min-height: 200px;
-    background: var(--sticky);
-    padding: 16px 18px 14px;
-    box-shadow: 0 1px 1px var(--sticky-shadow), 3px 10px 14px -6px var(--sticky-shadow);
-    background-image: linear-gradient(175deg, rgba(255,255,255,0.18), transparent 40%);
-    cursor: pointer;
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--paper-2);
+    padding: 17px 20px 15px;
+    border: 1px solid var(--vc);
     border-radius: 2px;
+    box-shadow: inset 0 0 0 4px var(--paper-2), inset 0 0 0 5px color-mix(in srgb, var(--vc) 50%, transparent), var(--lift);
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s;
   }
-  .story:nth-child(odd) { transform: rotate(-1.2deg); }
-  .story:nth-child(even) { transform: rotate(1deg); }
-  .story:hover { transform: rotate(0deg) scale(1.04); z-index: 6; }
-  .story:focus-visible { outline: 3px dashed var(--marker-blue); outline-offset: 3px; }
-  .story::before {
-    content: "";
-    position: absolute; top: -10px; left: 24px;
-    width: 15px; height: 15px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #9fc7ff, var(--marker-blue) 65%);
-    box-shadow: 0 2px 3px rgba(0,0,0,0.35);
-  }
+  .story:hover { transform: translateY(-3px); z-index: 6; box-shadow: inset 0 0 0 4px var(--paper-2), inset 0 0 0 5px color-mix(in srgb, var(--vc) 50%, transparent), var(--lift-hi); }
+  .story:focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
   .story .step {
-    position: absolute; top: -16px; right: -14px;
-    width: 44px; height: 44px;
+    position: absolute; top: -17px; right: -15px;
+    width: 46px; height: 46px;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700;
-    color: var(--marker-red);
-    border: 3px solid var(--marker-red);
-    border-radius: 50% 45% 55% 48% / 48% 55% 45% 52%;
-    background: var(--card-paper);
-    transform: rotate(6deg);
+    font-size: 1.3rem; font-weight: 700;
+    color: #f6ecd4;
+    background: var(--vc);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 3px var(--vc), 0 2px 4px rgba(0,0,0,0.3);
   }
-  .story .where {
-    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em;
-    color: var(--ink-soft);
-  }
-  .story h3 {
-    font-family: 'Caveat', cursive;
-    font-size: 1.7rem; font-weight: 700; line-height: 1.05;
-    margin: 2px 0 6px;
-  }
-  .story .teaser { font-size: 1rem; line-height: 1.38; }
-  .story .more {
-    margin-top: 8px; font-size: 0.85rem; color: var(--marker-blue);
-  }
-  .story .cast-strip { display: flex; align-items: center; margin-top: 10px; padding-left: 4px; }
+  [data-theme="dark"] .story .step { color: #2b2219; }
+  .story .where { font-size: 0.82rem; font-style: italic; color: var(--ink-soft); }
+  .story h3 { font-size: 1.55rem; font-weight: 700; line-height: 1.08; margin: 3px 0 7px; padding-right: 18px; }
+  .story .teaser { font-size: 1.02rem; line-height: 1.4; }
+  .story .more { font-size: 0.88rem; font-style: italic; color: var(--vc); white-space: nowrap; }
+  .story .cast-strip { display: flex; align-items: center; margin-top: 11px; padding-left: 2px; }
   .story .cast-strip .mini {
     width: 34px; height: 34px; margin-left: -6px;
-    background: var(--polaroid); padding: 2px;
     border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    border: 1px solid var(--rule);
+    box-shadow: 0 0 0 2px var(--paper-2);
+    background: var(--photo-bg);
     overflow: hidden; flex: none;
   }
   .story .cast-strip .mini:first-child { margin-left: 0; }
-  .story .cast-strip .mini img, .story .cast-strip .mini svg { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: var(--photo-bg); --ink: #2b2b33; }
-  .story .cast-strip .more-cast { font-size: 0.85rem; color: var(--ink-soft); margin-left: 6px; }
+  .story .cast-strip .mini img, .story .cast-strip .mini svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .story .cast-strip .more-cast { font-size: 0.88rem; color: var(--ink-soft); margin-left: 6px; }
   .story .cast-strip .more { margin: 0 0 0 auto; }
-  .story.locked {
-    background: var(--locked-paper);
-    color: var(--ink-soft);
-    box-shadow: 2px 3px 5px var(--sticky-shadow);
-  }
-  .story.locked h3 { color: var(--ink-soft); font-size: 1.45rem; }
-  .story.locked .lockface {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 2rem; margin-top: 10px;
-  }
-  .story.locked .lockface span { font-size: 0.92rem; line-height: 1.25; }
-  .story.frontier { outline: 4px dashed var(--marker-red); outline-offset: 5px; }
-  .story.finished { outline-color: var(--marker-green); }
-  .story.finished .listen-here { color: var(--marker-green); }
-  .story .listen-here {
-    position: absolute; bottom: -18px; right: 10px;
-    font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700;
-    color: var(--marker-red);
-    transform: rotate(-3deg);
-    background: var(--board-bg);
-    padding: 0 0.4rem;
-    border-radius: 6px;
+  .story.locked { color: var(--ink-soft); box-shadow: none; border-style: dashed; }
+  .story.locked h3 { color: var(--ink-soft); font-size: 1.4rem; }
+  .story.locked .lockface { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; margin-top: 10px; }
+  .story.locked .lockface span { font-size: 0.92rem; line-height: 1.3; font-style: italic; }
+  .story.frontier { outline: 2px solid var(--crimson); outline-offset: 7px; }
+  .story .stamp {
+    position: absolute; bottom: -20px; right: 14px;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--crimson);
+    border: 2px solid var(--crimson); border-radius: 4px;
+    box-shadow: inset 0 0 0 2px var(--paper-2), inset 0 0 0 3px var(--crimson);
+    background: var(--paper-2);
+    padding: 4px 10px 3px 13px;
+    transform: rotate(-4deg);
   }
   .unlock-btn {
     margin-top: 10px;
-    font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700;
-    color: var(--board-bg);
-    background: var(--marker-red);
-    border: none; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    padding: 0.25rem 0.9rem;
+    font-size: 1.05rem; font-weight: 700;
+    color: #f6ecd4; background: var(--crimson);
+    border: none; border-radius: 3px;
+    padding: 0.35rem 0.9rem;
     cursor: pointer;
-    transition: transform 0.12s;
   }
-  .unlock-btn:hover { transform: scale(1.06); }
 
-  /* ── Legend ──────────────────────────────── */
+  /* ── Условные знаки ─────────────────────── */
   .legend {
-    position: fixed; left: 0.9rem; bottom: 0.9rem; z-index: 40;
-    background: var(--tray-bg);
-    backdrop-filter: blur(6px);
-    border: 2px solid var(--ink);
-    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
-    padding: 0.5rem 0.9rem;
-    font-size: 0.85rem;
-    display: grid; gap: 0.15rem;
+    position: fixed; left: max(0.8rem, env(safe-area-inset-left)); bottom: max(0.8rem, env(safe-area-inset-bottom)); z-index: 40;
+    background: var(--paper-2) var(--noise);
+    border: 1px solid var(--rule);
+    box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px color-mix(in srgb, var(--rule) 55%, transparent), 0 4px 14px rgba(0,0,0,0.35);
+    border-radius: 2px;
+    padding: 0.5rem 0.9rem 0.55rem;
+    font-size: 0.88rem;
+    display: grid; gap: 0.2rem;
   }
-  .legend .row { display: flex; align-items: center; gap: 0.5rem; }
-  .legend .swatch { width: 34px; height: 0; border-top: 3px solid; border-radius: 2px; }
+  .legend .row { display: flex; align-items: center; gap: 0.55rem; }
+  .legend .swatch { width: 34px; height: 0; border-top: 3px solid; }
   .legend .swatch.dash { border-top-style: dashed; }
-  .legend .fam { border-color: var(--marker-green); }
-  .legend .lov { border-color: var(--marker-red); }
-  .legend .fri { border-color: var(--marker-blue); }
-  .legend .intr { border-color: var(--marker-orange); }
+  .legend .fam { border-color: var(--sage); }
+  .legend .lov { border-color: var(--crimson); }
+  .legend .fri { border-color: var(--prussian); }
+  .legend .intr { border-color: var(--ochre); }
   .legend.collapsed .row { display: none; }
-  .legend .legend-title { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+  .legend .legend-title { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; cursor: pointer; user-select: none; }
 
   .zoombar {
-    position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 40;
+    position: fixed; right: max(0.8rem, env(safe-area-inset-right)); bottom: max(0.8rem, env(safe-area-inset-bottom)); z-index: 40;
     display: flex; flex-direction: column; gap: 0.4rem;
   }
-  .zoombar .tool-btn { font-size: 1.2rem; width: 2.4rem; }
+  .zoombar .tool-btn { font-size: 1.3rem; width: 2.6rem; height: 2.6rem; padding: 0; }
 
-  /* ── Modals ──────────────────────────────── */
+  /* ── Окна ──────────────────────────────── */
   .modal-veil {
     position: fixed; inset: 0; z-index: 50;
-    background: var(--modal-bg);
+    background: var(--veil);
     display: none;
     align-items: flex-start; justify-content: center;
-    overflow-y: auto;
+    overflow-y: auto; overscroll-behavior: contain;
     padding: 4.5rem 1rem 2rem;
   }
   .modal-veil.open { display: flex; }
   .modal {
-    background: var(--card-paper);
+    background: var(--paper-2) var(--noise);
     color: var(--ink);
-    border: 3px solid var(--ink);
-    border-radius: 12px 255px 15px 225px / 125px 15px 255px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
     width: min(700px, 100%);
-    padding: 1.7rem 1.9rem 1.5rem;
-    font-size: 1.05rem;
+    padding: 1.8rem 2rem 1.6rem;
+    font-size: 1.06rem;
     position: relative;
-    box-shadow: 6px 8px 0 var(--sticky-shadow);
-    animation: modal-in 0.25s cubic-bezier(0.3, 1.3, 0.5, 1);
+    box-shadow: inset 0 0 0 5px var(--paper-2), inset 0 0 0 6px color-mix(in srgb, var(--rule) 60%, transparent), 0 20px 50px rgba(0,0,0,0.5);
+    animation: modal-in 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  @keyframes modal-in { from { transform: translateY(20px) scale(0.95); opacity: 0; } }
+  @keyframes modal-in { from { transform: translateY(14px); opacity: 0; } }
   .modal .close {
-    position: absolute; top: 0.5rem; right: 0.8rem;
-    font-family: 'Caveat', cursive; font-size: 1.8rem; font-weight: 700;
-    background: none; border: none; color: var(--marker-red); cursor: pointer;
+    position: absolute; top: 0.55rem; right: 0.7rem;
+    width: 2.4rem; height: 2.4rem;
+    font-size: 1.4rem; line-height: 1;
+    background: none; border: none; color: var(--crimson); cursor: pointer;
   }
-  .modal .where { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); }
-  .modal h2 { font-family: 'Caveat', cursive; font-size: clamp(2rem, 6vw, 2.5rem); font-weight: 700; line-height: 1; margin: 0.15rem 0 0.9rem; text-wrap: balance; }
-  .modal ul { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 1.1rem; }
+  .modal .where { font-size: 0.86rem; font-style: italic; color: var(--ink-soft); }
+  .modal h2 { font-size: clamp(1.7rem, 5.5vw, 2.2rem); font-weight: 700; line-height: 1.08; margin: 0.2rem 0 0.9rem; text-wrap: balance; }
+  .modal ul { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 1.2rem; }
   .modal ul li { padding-left: 1.5rem; position: relative; line-height: 1.5; }
-  .modal ul li::before { content: "✦"; position: absolute; left: 0.1rem; color: var(--marker-red); }
+  .modal ul li::before { content: "❧"; position: absolute; left: 0; color: var(--crimson); }
   .modal .section-label {
-    font-family: 'Caveat', cursive; font-size: 1.35rem; font-weight: 700;
-    border-bottom: 3px solid var(--marker-blue); display: inline-block; margin-bottom: 0.5rem;
+    font-size: 0.86rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;
   }
+  .modal .section-label::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
   .cast-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-family: 'Neucha', cursive; font-size: 0.95rem;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.96rem;
     color: var(--ink);
-    border: 2px solid var(--ink);
-    background: var(--board-bg);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    padding: 0.15rem 0.7rem 0.15rem 0.2rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 0.15rem 0.75rem 0.15rem 0.2rem;
     cursor: pointer;
-    transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 0.12s;
   }
-  .chip:hover { transform: translateY(-1px) rotate(-1deg); }
-  .chip .chip-face { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--photo-bg); flex: none; }
-  .chip .chip-face img, .chip .chip-face svg { width: 100%; height: 100%; object-fit: cover; display: block; --ink: #2b2b33; }
-  .chip.new { border-color: var(--marker-red); color: var(--marker-red); }
+  .chip:hover { background: color-mix(in srgb, var(--gilt) 20%, var(--paper)); }
+  .chip .chip-face { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: var(--photo-bg); flex: none; }
+  .chip .chip-face img, .chip .chip-face svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chip.new { border-color: var(--crimson); color: var(--crimson); }
   .chip.new::after { content: " ★"; }
-  .modal .char-head { display: flex; gap: 1.4rem; align-items: center; margin-bottom: 1.1rem; }
-  .modal .char-head .polaroid {
-    flex: none; position: relative;
-    background: var(--polaroid);
-    padding: 10px 10px 30px;
-    box-shadow: var(--lift-hi);
-    transform: rotate(-3deg);
+  .modal .char-head { display: flex; gap: 1.6rem; align-items: center; margin-bottom: 1.2rem; }
+  /* миниатюра в овальной золочёной раме — как портреты той эпохи */
+  .miniature-wrap { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+  .miniature {
+    position: relative;
+    width: 176px; height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--photo-bg);
+    box-shadow: 0 0 0 2px #5a3f1c, 0 0 0 6px var(--gilt), 0 0 0 7px #5a3f1c, 0 0 0 9px #e3c27c, 0 0 0 10px #5a3f1c, 0 10px 24px rgba(0,0,0,0.45);
+    margin: 10px;
   }
-  .modal .char-head .polaroid::before { /* скотч */
-    content: ""; position: absolute; top: -11px; left: 50%;
-    width: 74px; height: 22px; margin-left: -37px;
-    background: var(--tape);
-    transform: rotate(4deg);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  .miniature .avatar { width: 100%; height: 100%; }
+  .miniature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .miniature img.off { opacity: 0; }
+  .ages { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .ages button {
+    font-size: 0.9rem; line-height: 1.1;
+    color: var(--ink); background: transparent;
+    border: none; padding: 0.35rem 0.7rem;
+    cursor: pointer; touch-action: manipulation;
   }
-  .modal .char-head .avatar { width: 172px; height: 172px; background: var(--photo-bg); overflow: hidden; }
-  .modal .char-head .avatar svg { width: 100%; height: 100%; --ink: #2b2b33; --ink-soft: #55555f; }
-  .modal .char-head .caption {
-    position: absolute; left: 0; right: 0; bottom: 4px;
-    font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.15rem; color: var(--polaroid-ink);
-    text-align: center;
-  }
-  .modal .bio { line-height: 1.55; margin-bottom: 1.1rem; }
-  .motive { border-left: 4px solid var(--marker-orange); padding: 0.3rem 0.4rem 0.3rem 0.9rem; margin-bottom: 0.65rem; line-height: 1.5; border-radius: 0 8px 8px 0; }
-  .motive .at { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
-  .motive.latest { border-left-color: var(--marker-red); background: color-mix(in srgb, var(--marker-red) 8%, transparent); }
-  .modal .foot-note { font-size: 0.85rem; color: var(--ink-soft); }
+  .ages button + button { border-left: 1px solid var(--rule); }
+  .ages button small { display: block; font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
+  .ages button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
+  .ages button[aria-pressed="true"] small { color: color-mix(in srgb, var(--paper-2) 75%, transparent); }
+  .modal .bio { line-height: 1.58; margin-bottom: 1.2rem; }
+  .motive { border-left: 3px solid var(--ochre); padding: 0.3rem 0.4rem 0.3rem 0.9rem; margin-bottom: 0.65rem; line-height: 1.5; }
+  .motive .at { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+  .motive.latest { border-left-color: var(--crimson); background: color-mix(in srgb, var(--crimson) 7%, transparent); }
+  .modal .foot-note { font-size: 0.88rem; font-style: italic; color: var(--ink-soft); }
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
   @media (max-width: 640px) {
-    .topbar { gap: 0.4rem; padding-left: 0.75rem; padding-right: 0.75rem; }
-    .topbar h1 .long { display: none; }
-    .topbar .progress { display: none; }
-    .tool-btn { min-width: 2.5rem; min-height: 2.4rem; }
-    .legend { font-size: 0.8rem; left: 0.6rem; bottom: max(0.6rem, env(safe-area-inset-bottom)); padding: 0.35rem 0.75rem; }
-    .zoombar { right: 0.6rem; bottom: max(0.6rem, env(safe-area-inset-bottom)); }
-    .zoombar .tool-btn { width: 2.7rem; height: 2.7rem; }
-    .modal-veil { padding: 3.6rem 0.5rem 1rem; }
-    .modal { padding: 1.5rem 1.15rem 1.2rem; font-size: 1rem; border-radius: 10px 60px 12px 50px / 50px 12px 60px 10px; }
-    .modal .char-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .modal .char-head .avatar { width: 150px; height: 150px; }
-    .modal .close { top: 0.3rem; right: 0.5rem; }
+    .topbar { gap: 0.35rem; }
+    .topbar h1 .long, .topbar .progress { display: none; }
+    .legend { font-size: 0.82rem; padding: 0.35rem 0.75rem; }
+    .modal-veil { padding: calc(3.6rem + env(safe-area-inset-top)) 0.5rem 1rem; }
+    .modal { padding: 1.5rem 1.15rem 1.2rem; font-size: 1rem; }
+    .modal .char-head { flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; }
+    .miniature { width: 150px; height: 188px; }
   }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <h1>«Война и мир»<span class="long"><span class="dot">·</span>доска расследования</span></h1>
+  <h1>«Война и мир»<span class="long"><span class="dot">·</span>штабная карта героев и событий</span></h1>
   <span class="progress" id="progressLabel"></span>
   <span class="spacer"></span>
-  <button class="tool-btn" id="helpBtn" title="Как пользоваться">?</button>
-  <button class="tool-btn" id="themeBtn" title="Тема">🌙</button>
-  <button class="tool-btn" id="resetBtn" title="Открыть всё прочитанное">↺</button>
+  <button class="tool-btn" id="helpBtn" title="Как пользоваться" aria-label="Как пользоваться">?</button>
+  <button class="tool-btn" id="themeBtn" title="Дневная / ночная карта" aria-label="Сменить тему">☾</button>
+  <button class="tool-btn" id="resetBtn" title="Открыть всё прочитанное" aria-label="Открыть всё прочитанное">↺</button>
 </header>
 
 <div class="viewport" id="viewport">
-  <div class="zoomwrap" id="zoomwrap">
+  <div class="sizer" id="sizer">
     <div class="board" id="board">
+      <div class="neat frame"></div><div class="neat t"></div><div class="neat b"></div><div class="neat l"></div><div class="neat r"></div>
       <svg class="strings" id="strings" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <filter id="wobble">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n"/>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
-          </filter>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round"/>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0.5 L 10 5 L 0 9.5 L 2.5 5 Z" fill="context-stroke"/>
           </marker>
         </defs>
+        <g id="provLayer"></g>
         <g id="routeLayer"></g>
         <g id="relLayer"></g>
         <g id="castLayer"></g>
       </svg>
-      <!-- cards are rendered by JS -->
+      <div class="cartouche" aria-hidden="true">
+        <div class="pre">Генеральная карта</div>
+        <div class="title">ВОЙНА <span class="amp">и</span> МИР</div>
+        <div class="sub">действующих лиц и событий, по роману гр. Л. Н. Толстого</div>
+        <div class="years">1805 · 1820</div>
+      </div>
+      <svg class="compass" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g fill="none" stroke="var(--rule)">
+          <circle r="92" stroke-width="1.5"/><circle r="84" stroke-width="0.8"/><circle r="56" stroke-width="0.8" stroke-dasharray="2 3"/>
+        </g>
+        <g stroke="var(--rule)" stroke-width="1">
+          <path d="M0 -70 L10 -10 L0 0 Z" fill="var(--ink)"/><path d="M0 -70 L-10 -10 L0 0 Z" fill="var(--paper-2)"/>
+          <path d="M0 70 L-10 10 L0 0 Z" fill="var(--ink)"/><path d="M0 70 L10 10 L0 0 Z" fill="var(--paper-2)"/>
+          <path d="M70 0 L10 10 L0 0 Z" fill="var(--ink)"/><path d="M70 0 L10 -10 L0 0 Z" fill="var(--paper-2)"/>
+          <path d="M-70 0 L-10 -10 L0 0 Z" fill="var(--ink)"/><path d="M-70 0 L-10 10 L0 0 Z" fill="var(--paper-2)"/>
+          <path d="M0 -40 L28 -28 L40 0 L28 28 L0 40 L-28 28 L-40 0 L-28 -28 Z" fill="none" stroke-width="0.8"/>
+        </g>
+        <g font-family="Old Standard TT, Georgia, serif" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">
+          <text y="-74" dy="-2">С</text><text y="88">Ю</text><text x="80" y="6">В</text><text x="-80" y="6">З</text>
+        </g>
+        <circle r="4" fill="var(--crimson)"/>
+      </svg>
+      <div class="scalebar" aria-hidden="true">
+        <div class="cap">Масштаб: в главах</div>
+        <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+      </div>
+      <!-- карточки рисует JS -->
     </div>
   </div>
 </div>
 
 <aside class="legend" id="legend">
-  <div class="legend-title" id="legendTitle">Ниточки ▾</div>
+  <div class="legend-title" id="legendTitle">Условные знаки ▾</div>
   <div class="row"><span class="swatch fam"></span> семья</div>
   <div class="row"><span class="swatch lov"></span> любовь</div>
   <div class="row"><span class="swatch fri"></span> дружба</div>
@@ -491,8 +562,8 @@
 </aside>
 
 <div class="zoombar">
-  <button class="tool-btn" id="zoomIn" title="Приблизить">+</button>
-  <button class="tool-btn" id="zoomOut" title="Отдалить">−</button>
+  <button class="tool-btn" id="zoomIn" title="Приблизить" aria-label="Приблизить">+</button>
+  <button class="tool-btn" id="zoomOut" title="Отдалить" aria-label="Отдалить">−</button>
 </div>
 
 <div class="modal-veil" id="veil">
@@ -1681,35 +1752,82 @@ const NODES = [
     rels: [] }
 ];
 
-/* ── Позиции на доске ── */
-const CHAR_POS = {
+/* ═════════════ РАСКЛАДКА КАРТЫ ═════════════ */
+/* досье сгруппированы по «губерниям»-семьям; CHAR_DY — место под картуш сверху */
+const CHAR_DY = 400;
+const CHAR_POS_RAW = {
   vasily: [200, 150], ippolit: [400, 150], helen: [160, 430], anatole: [400, 430],
   sherer: [660, 150], speransky: [880, 150], julie: [660, 430], rastopchin: [880, 430],
   pierre: [1560, 140], old_bezukhov: [1400, 430], katish: [1720, 430], bazdeev: [1930, 430],
   old_bolk: [160, 800], andrei: [370, 800], liza: [580, 800],
   marya: [260, 1080], bourienne: [480, 1080], nikolenka: [700, 1080],
-  kutuzov: [880, 800], napoleon: [1090, 800], karataev: [1300, 800], rambal: [1510, 800],
-  dolokhov: [880, 1080], denisov: [1090, 1080], tushin: [1300, 1080], tikhon: [1510, 1080],
+  kutuzov: [970, 800], napoleon: [1180, 800], karataev: [1390, 800], rambal: [1600, 800],
+  dolokhov: [970, 1080], denisov: [1180, 1080], tushin: [1390, 1080], tikhon: [1600, 1080],
   ilya: [2280, 140], natalia_r: [2480, 140], vera: [2680, 140], ahrosimova: [2900, 140],
   nikolai: [2280, 430], sonya: [2480, 430], natasha: [2680, 430], petya: [2900, 430],
   boris: [2380, 700], anna_m: [2600, 700], berg: [2820, 700], dyadyushka: [3040, 700]
 };
-const CLUSTERS = [
-  { label: "Курагины", x: 220, y: 80 }, { label: "Свет", x: 680, y: 80, small: true },
-  { label: "Безуховы", x: 1480, y: 80 }, { label: "Ростовы и близкие", x: 2450, y: 80 },
-  { label: "Болконские", x: 280, y: 730 }, { label: "Война", x: 1040, y: 730 }
+const CHAR_POS = Object.fromEntries(Object.entries(CHAR_POS_RAW).map(([k, [x, y]]) => [k, [x, y + CHAR_DY]]));
+const PROVINCES = [
+  { group: "Курагины", label: "Курагины", sub: "Петербург", color: "var(--violet)" },
+  { group: "Свет", label: "Свет", sub: "салоны и двор", color: "var(--crimson)" },
+  { group: "Безуховы", label: "Безуховы", sub: "наследство и масоны", color: "var(--ochre)" },
+  { group: "Ростовы", label: "Ростовы и близкие", sub: "Москва, Отрадное", color: "var(--sage)" },
+  { group: "Болконские", label: "Болконские", sub: "Лысые Горы", color: "var(--prussian)" },
+  { group: "Война", label: "Война", sub: "армии и партизаны", color: "var(--v3)" }
 ];
 const CHAR_W = 156, CHAR_H = 212;
-const STORY_W = 400, STORY_H = 210;
-const PER_ROW = 6, STORY_X0 = 150, STORY_Y0 = 1440, STORY_DX = 530, STORY_DY = 300;
-const BOARD_W = 3400;
-const BOARD_H = STORY_Y0 + Math.ceil(NODES.length / PER_ROW) * STORY_DY + 120;
 
-/* ряды читаются слева направо, без змейки */
-function storyPos(i) {
-  const r = Math.floor(i / PER_ROW), c = i % PER_ROW;
-  return [STORY_X0 + c * STORY_DX, STORY_Y0 + r * STORY_DY];
-}
+/* тома: цвет полосы, годы действия по частям (сверено с текстом романа) */
+const VOLUMES = [
+  { key: "Том 1", word: "Том", num: "I", years: "1805", color: "var(--v1)",
+    cap: "Петербург и Москва мирного лета, поход в Австрию, Аустерлиц",
+    parts: { 1: "июль–август 1805", 2: "октябрь–ноябрь 1805", 3: "ноябрь 1805" } },
+  { key: "Том 2", word: "Том", num: "II", years: "1806–1812", color: "var(--v2)",
+    cap: "Мир между войнами: дуэль, масоны, первый бал, помолвка, Анатоль",
+    parts: { 1: "1806", 2: "1806–1807", 3: "1808–1810", 4: "осень 1810 — святки", 5: "1811 — начало 1812" } },
+  { key: "Том 3", word: "Том", num: "III", years: "1812", color: "var(--v3)",
+    cap: "Нашествие: Смоленск, Бородино, оставленная Москва в огне",
+    parts: { 1: "июнь–июль 1812", 2: "август 1812", 3: "конец августа — сентябрь 1812" } },
+  { key: "Том 4", word: "Том", num: "IV", years: "1812–1813", color: "var(--v4)",
+    cap: "Плен, партизанская война, бегство французов",
+    parts: { 1: "август–сентябрь 1812", 2: "октябрь 1812", 3: "октябрь 1812", 4: "ноябрь 1812 — январь 1813" } },
+  { key: "Эпилог", word: "", num: "Эпилог", years: "1813–1820", color: "var(--v5)",
+    cap: "Две свадьбы, новые семьи, Лысые Горы, декабрь 1820",
+    parts: { 1: "1813–1820", 2: "размышления автора" } }
+];
+
+const BAND_X = 60, HEAD_W = 330, STORY_W = 400, STORY_H = 200;
+const PER_ROW = 6, STORY_X0 = 470, STORY_DX = 470, STORY_DY = 285;
+const BAND_PAD_T = 84, BAND_PAD_B = 56, BAND_GAP = 56, BAND_MIN_H = 420;
+const STORY_Y0 = 1960;
+const BOARD_W = 3400;
+
+/* позиции эпизодов внутри полос томов */
+const volOf = n => n.part.split(" · ")[0];
+const partOf = n => +((n.part.match(/Часть (\d+)/) || [])[1] || 0);
+const STORY_POS = [], BANDS = [], PART_MARKS = [];
+(() => {
+  let y = STORY_Y0, i = 0;
+  for (const v of VOLUMES) {
+    const items = NODES.map((n, idx) => idx).filter(idx => volOf(NODES[idx]) === v.key);
+    const rows = Math.max(1, Math.ceil(items.length / PER_ROW));
+    const h = Math.max(BAND_MIN_H, BAND_PAD_T + (rows - 1) * STORY_DY + STORY_H + BAND_PAD_B);
+    BANDS.push({ v, top: y, h, first: items[0], count: items.length });
+    let prevPart = null;
+    items.forEach((idx, k) => {
+      const r = Math.floor(k / PER_ROW), c = k % PER_ROW;
+      STORY_POS[idx] = [STORY_X0 + c * STORY_DX, y + BAND_PAD_T + r * STORY_DY, v];
+      const p = partOf(NODES[idx]);
+      if (p !== prevPart) { PART_MARKS.push({ idx, v, p }); prevPart = p; }
+    });
+    y += h + BAND_GAP;
+    i += items.length;
+  }
+  window.BOARD_H_CALC = y + 120;
+})();
+const BOARD_H = window.BOARD_H_CALC;
+const storyPos = i => STORY_POS[i];
 
 /* ═════════════ ГЕНЕРАТОР ДУДЛОВ ═════════════ */
 function doodleSVG(d, seed) {
@@ -1802,17 +1920,28 @@ function doodleSVG(d, seed) {
   return `<svg viewBox="0 0 ${S} ${S+8}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${p.join("")}</svg>`;
 }
 
+
 /* ═════════════ ПОРТРЕТЫ ═════════════ */
-/* аниме-портреты (wp-portraits/<id>.webp); кого нет в списке — рисуем дудлом */
+/* аниме-портреты: wp-portraits/<id>.avif (384px) и <id>-s.avif (160px), запасные .webp тех же размеров.
+   <id>_end.* — тот же герой в эпилоге (1820). Кого нет в PORTRAITS — рисуем дудлом. */
 const PORTRAITS = new Set(["ahrosimova", "anatole", "andrei", "anna_m", "bazdeev", "berg", "boris", "bourienne", "denisov", "dolokhov", "dyadyushka", "helen", "ilya", "ippolit", "julie", "karataev", "katish", "kutuzov", "liza", "marya", "napoleon", "natalia_r", "natasha", "nikolai", "nikolenka", "old_bezukhov", "old_bolk", "petya", "pierre", "rambal", "rastopchin", "sherer", "sonya", "speransky", "tikhon", "tushin", "vasily", "vera"]);
+/* второй портрет «в конце книги» — только у тех, кто дожил до эпилога и заметно изменился */
+const END_PORTRAITS = new Set([]);
 const doodleFor = id => doodleSVG(CHARACTERS[id].doodle, id.length * 7 + id.charCodeAt(0));
-function faceHTML(id, size) {
-  if (!PORTRAITS.has(id)) return doodleFor(id);
-  return `<img src="wp-portraits/${id}.webp" alt="" loading="lazy" decoding="async" width="${size || 192}" height="${size || 192}"
-    onerror="this.replaceWith(document.createRange().createContextualFragment(doodleFor('${id}')))">`;
+const srcset = (base, ext) => `wp-portraits/${base}-s.${ext} 160w, wp-portraits/${base}.${ext} 384w`;
+/* AVIF не открылся — пробуем WebP, не открылся и он — дудл */
+function faceFallback(img) {
+  if (img.dataset.fb !== "webp") { img.dataset.fb = "webp"; img.srcset = srcset(img.dataset.base, "webp"); return; }
+  img.replaceWith(document.createRange().createContextualFragment(doodleFor(img.dataset.id)));
 }
-/* лёгкий наклон каждой карточки, стабильный от id */
-const tiltFor = id => (((id.charCodeAt(0) * 31 + id.length * 17) % 7) - 3) * 0.7;
+/* sizes: CSS-ширина картинки; для карточек на доске зависит от масштаба (см. cardSizes) */
+function faceHTML(id, px, { end = false, cls = "", sizes } = {}) {
+  if (!PORTRAITS.has(id)) return doodleFor(id);
+  const base = end ? id + "_end" : id;
+  return `<img class="${cls}" srcset="${srcset(base, "avif")}" sizes="${sizes || px + "px"}" src="wp-portraits/${base}.webp"
+    alt="" loading="lazy" decoding="async" width="${px}" height="${px}" data-id="${id}" data-base="${base}" onerror="faceFallback(this)">`;
+}
+const cardSizes = () => Math.round(136 * Math.min(zoom, 1.6) * 0.85) + "px";
 
 /* ═════════════ СОСТОЯНИЕ ═════════════ */
 const LS_KEY = "wnp-board-progress";
@@ -1823,14 +1952,16 @@ let unlocked = (() => {
   // сохранённый прогресс не может быть ниже дефолта — иначе старый localStorage прячет уже прочитанное
   return Number.isFinite(v) ? Math.min(Math.max(v, INITIAL_UNLOCKED), NODES.length) : INITIAL_UNLOCKED;
 })();
-let zoom = window.innerWidth < 700 ? 0.42 : 0.8;
+const isPhone = window.innerWidth < 700;
+let zoom = isPhone ? 0.42 : 0.8;
 
 const board = document.getElementById("board");
 board.style.height = BOARD_H + "px";
-const zoomwrap = document.getElementById("zoomwrap");
+const sizer = document.getElementById("sizer");
 const viewport = document.getElementById("viewport");
 const relLayer = document.getElementById("relLayer");
 const routeLayer = document.getElementById("routeLayer");
+const provLayer = document.getElementById("provLayer");
 const castLayer = document.getElementById("castLayer");
 const veil = document.getElementById("veil");
 const modalBox = document.getElementById("modalBox");
@@ -1839,94 +1970,122 @@ const nodeIndex = Object.fromEntries(NODES.map((n, i) => [n.id, i]));
 const isNodeOpen = id => nodeIndex[id] < unlocked;
 const isCharVisible = id => isNodeOpen(CHARACTERS[id].intro);
 
-const COLORS = { fam: "var(--marker-green)", lov: "var(--marker-red)", fri: "var(--marker-blue)", intr: "var(--marker-orange)" };
+const COLORS = { fam: "var(--sage)", lov: "var(--crimson)", fri: "var(--prussian)", intr: "var(--ochre)" };
 
 /* ═════════════ РЕНДЕР ═════════════ */
 function charCenter(id) { const [x, y] = CHAR_POS[id]; return [x + CHAR_W / 2, y + CHAR_H / 2]; }
 function storyCenter(i) { const [x, y] = storyPos(i); return [x + STORY_W / 2, y + STORY_H / 2]; }
-
 function sagPath(x1, y1, x2, y2, sag) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + (sag || 40);
   return `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
 }
+const shortPart = n => n.part.replace(/^(Том \d+|Эпилог) · /, "");
+
+function el(tag, cls, html, style) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html) e.innerHTML = html;
+  if (style) Object.assign(e.style, style);
+  return e;
+}
+
+function renderStatic() {
+  // губернии: границы вокруг семей, подписи как на картах
+  let svg = "";
+  for (const p of PROVINCES) {
+    const ids = Object.keys(CHARACTERS).filter(id => CHARACTERS[id].group === p.group);
+    const xs = ids.map(id => CHAR_POS[id][0]), ys = ids.map(id => CHAR_POS[id][1]);
+    const x = Math.min(...xs) - 44, y = Math.min(...ys) - 96, w = Math.max(...xs) + CHAR_W + 44 - x, h = Math.max(...ys) + CHAR_H + 40 - y;
+    svg += `<g style="--pc:${p.color}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34" fill="${p.color}" fill-opacity="0.07"/>
+      <rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" rx="27" fill="none" stroke="${p.color}" stroke-width="12" stroke-opacity="0.13"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34" fill="none" stroke="${p.color}" stroke-width="2.2" stroke-dasharray="16 6 3 6" stroke-opacity="0.85"/></g>`;
+    const lab = el("div", "province-label", `${p.label}<small>${p.sub}</small>`, { left: x + w / 2 + "px", top: y - 20 + "px" });
+    lab.style.setProperty("--pc", p.color);
+    board.appendChild(lab);
+  }
+  provLayer.innerHTML = svg;
+
+  board.appendChild(el("div", "section-rule", "Ход событий по томам", { top: STORY_Y0 - 118 + "px" }));
+
+  for (const b of BANDS) {
+    const band = el("div", "vol-band", "", { top: b.top + "px", height: b.h + "px" });
+    band.style.setProperty("--vc", b.v.color);
+    board.appendChild(band);
+    const head = el("div", "vol-head",
+      (b.v.word ? `<div class="vol-word">${b.v.word}</div><div class="vol-num">${b.v.num}</div>` : `<div class="vol-num word">${b.v.num}</div>`)
+      + `<div class="vol-years">${b.v.years}</div><div class="vol-cap">${b.v.cap}</div>`,
+      { left: BAND_X + 40 + "px", top: b.top + 44 + "px" });
+    head.style.setProperty("--vc", b.v.color);
+    board.appendChild(head);
+  }
+  for (const m of PART_MARKS) {
+    const [x, y] = storyPos(m.idx);
+    const lab = el("div", "part-label", `<b>Часть ${m.p || ""}</b> · <i>${m.v.parts[m.p] || ""}</i>`, { left: x + "px", top: y - 44 + "px" });
+    if (!m.p) lab.innerHTML = `<i>${m.v.parts[1]}</i>`;
+    lab.style.setProperty("--vc", m.v.color);
+    board.appendChild(lab);
+  }
+}
 
 function render() {
-  // снять старые карточки
-  board.querySelectorAll(".char, .story, .cluster-label").forEach(el => el.remove());
-
-  for (const c of CLUSTERS) {
-    const el = document.createElement("div");
-    el.className = "cluster-label" + (c.small ? " small" : "");
-    el.style.left = c.x + "px"; el.style.top = c.y + "px";
-    el.textContent = c.label;
-    board.appendChild(el);
-  }
+  board.querySelectorAll(".char, .story").forEach(e => e.remove());
+  const sz = cardSizes();
 
   for (const [id, ch] of Object.entries(CHARACTERS)) {
     const [x, y] = CHAR_POS[id];
-    const el = document.createElement("button");
-    el.dataset.char = id;
-    el.style.left = x + "px"; el.style.top = y + "px";
+    const e = el("button", "char", "", { left: x + "px", top: y + "px" });
+    e.dataset.char = id;
     if (isCharVisible(id)) {
-      el.className = "char";
-      el.style.setProperty("--tilt", tiltFor(id) + "deg");
-      el.setAttribute("aria-label", "Досье: " + ch.name);
+      e.setAttribute("aria-label", "Досье: " + ch.name);
       const latest = [...ch.motives].reverse().find(m => isNodeOpen(m.node));
-      el.innerHTML = `<div class="avatar">${faceHTML(id)}</div>
+      e.innerHTML = `<div class="avatar">${faceHTML(id, 136, { sizes: sz, cls: "card-img" })}${END_PORTRAITS.has(id) ? `<span class="two-ages">⟷ 1820</span>` : ""}</div>
         <div class="name">${ch.name}</div>
-        <div class="hint">${latest ? "→ " + latest.text : ""}</div>`;
-      el.addEventListener("click", () => openChar(id));
+        <div class="hint">${latest ? latest.text : ""}</div>`;
+      e.addEventListener("click", () => openChar(id));
     } else {
       // силуэт: имя не раскрываем, но говорим, где персонаж появится
       const iIdx = nodeIndex[ch.intro];
-      el.className = "char hidden-char";
-      el.setAttribute("aria-label", "Скрытый персонаж, откроется в эпизоде " + (iIdx + 1));
-      el.innerHTML = `<div class="avatar"><svg viewBox="0 0 100 108" aria-hidden="true">
-          <ellipse cx="50" cy="52" rx="30" ry="37" fill="var(--ink)" opacity="0.14"
-            stroke="var(--ink-soft)" stroke-width="2.4" stroke-dasharray="7 6"/>
-          <text x="50" y="66" text-anchor="middle" font-family="Caveat, cursive" font-size="46"
-            font-weight="700" fill="var(--ink-soft)">?</text></svg></div>
+      e.classList.add("hidden-char");
+      e.setAttribute("aria-label", "Скрытый персонаж, откроется в эпизоде " + (iIdx + 1));
+      e.innerHTML = `<div class="avatar"><svg viewBox="0 0 100 108" aria-hidden="true">
+          <ellipse cx="50" cy="52" rx="30" ry="37" fill="var(--ink)" opacity="0.12" stroke="var(--ink-soft)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="50" y="66" text-anchor="middle" font-family="Old Standard TT, Georgia, serif" font-size="42" fill="var(--ink-soft)">?</text></svg></div>
         <div class="name">???</div>
         <div class="hint">откроется в эп. ${iIdx + 1}<br>${NODES[iIdx].part.replace(/ · гл.*$/, "")}</div>`;
     }
-    board.appendChild(el);
+    board.appendChild(e);
   }
 
   NODES.forEach((n, i) => {
-    const [x, y] = storyPos(i);
-    const el = document.createElement("div");
-    el.className = "story";
-    el.dataset.node = n.id;
-    el.style.left = x + "px"; el.style.top = y + "px";
-    el.tabIndex = 0; el.setAttribute("role", "button");
+    const [x, y, v] = storyPos(i);
+    const e = el("div", "story", "", { left: x + "px", top: y + "px" });
+    e.style.setProperty("--vc", v.color);
+    e.dataset.node = n.id;
+    e.tabIndex = 0; e.setAttribute("role", "button");
     if (i < unlocked) {
-      el.innerHTML = `<div class="step">${i + 1}</div>
-        <div class="where">${n.part}</div><h3>${n.title}</h3>
+      e.innerHTML = `<div class="step">${i + 1}</div>
+        <div class="where">${shortPart(n)}</div><h3>${n.title}</h3>
         <div class="teaser">${n.teaser}</div>
         <div class="cast-strip">${castStrip(n)}<span class="more">конспект →</span></div>`;
       if (i === unlocked - 1) {
-        el.classList.add("frontier");
-        if (unlocked === NODES.length) {
-          el.classList.add("finished");
-          el.innerHTML += `<div class="listen-here">🏁 дочитано!</div>`;
-        } else el.innerHTML += `<div class="listen-here">🎧 ты здесь</div>`;
+        e.classList.add("frontier");
+        e.innerHTML += unlocked === NODES.length ? `<div class="stamp">Дочитано</div>` : `<div class="stamp">Вы здесь</div>`;
       }
-      el.addEventListener("click", () => openStory(n.id));
-      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStory(n.id); } });
+      e.addEventListener("click", () => openStory(n.id));
+      e.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openStory(n.id); } });
     } else {
-      el.classList.add("locked");
-      el.innerHTML = `<div class="step">${i + 1}</div>
-        <div class="where">${n.part}</div><h3>Ещё не прослушано</h3>
+      e.classList.add("locked");
+      e.innerHTML = `<div class="step">${i + 1}</div>
+        <div class="where">${shortPart(n)}</div><h3>Ещё не прослушано</h3>
         <div class="lockface">🔒 <span>Конспект и персонажи откроются,<br>когда дослушаешь досюда.</span></div>`;
       if (i === unlocked) {
-        const btn = document.createElement("button");
-        btn.className = "unlock-btn";
-        btn.textContent = "Прослушал — открыть ✓";
-        btn.addEventListener("click", e => { e.stopPropagation(); unlockNext(); });
-        el.appendChild(btn);
+        const btn = el("button", "unlock-btn", "Прослушал — открыть ✓");
+        btn.addEventListener("click", ev => { ev.stopPropagation(); unlockNext(); });
+        e.appendChild(btn);
       }
     }
-    board.appendChild(el);
+    board.appendChild(e);
   });
 
   drawStrings();
@@ -1935,32 +2094,34 @@ function render() {
 
 function castStrip(n) {
   const cast = n.cast.filter(isCharVisible), MAX = 7;
-  return cast.slice(0, MAX).map(c => `<span class="mini" title="${CHARACTERS[c].name}">${faceHTML(c, 64)}</span>`).join("")
+  return cast.slice(0, MAX).map(c => `<span class="mini" title="${CHARACTERS[c].name}">${faceHTML(c, 34)}</span>`).join("")
     + (cast.length > MAX ? `<span class="more-cast">+${cast.length - MAX}</span>` : "");
 }
 
 function drawStrings() {
-  relLayer.innerHTML = ""; routeLayer.innerHTML = "";
-  // маршрут между стикерами
+  // маршрут между эпизодами — как линия марша на штабной карте
+  const h = NODES.map((n, i) => board.querySelector(`.story[data-node="${n.id}"]`)?.offsetHeight || STORY_H);
+  let route = "";
   for (let i = 0; i < NODES.length - 1; i++) {
-    const [x1, y1] = storyCenter(i), [x2, y2] = storyCenter(i + 1);
+    const [x1, y1, v1] = storyPos(i), [x2, y2] = storyPos(i + 1);
     const open = i + 1 < unlocked;
     let d;
-    if (i % PER_ROW === PER_ROW - 1) {
-      // конец ряда: уголком вниз, назад под рядом и к первому стикеру следующего ряда
-      const yb = y1 + STORY_H / 2 + 6, yt = y2 - STORY_H / 2 - 6, ym = (yb + yt) / 2;
-      d = `M ${x1} ${yb} L ${x1} ${ym} L ${x2} ${ym} L ${x2} ${yt}`;
+    if (y2 !== y1) {
+      // конец ряда: вниз, под рядом налево, по левому полю — к следующему эпизоду
+      const rowBottom = Math.max(...NODES.map((_, j) => storyPos(j)[1] === y1 ? y1 + h[j] : 0));
+      const xa = x1 + STORY_W / 2, xg = x2 - 34, ym = rowBottom + Math.min(28, (y2 - rowBottom) / 2 - 12);
+      d = `M ${xa} ${y1 + h[i] + 4} L ${xa} ${ym} L ${xg} ${ym} L ${xg} ${y2 + 60} L ${x2 - 10} ${y2 + 60}`;
     } else {
-      // соседи в ряду: из правого края в левый
-      d = sagPath(x1 + STORY_W / 2 + 6, y1, x2 - STORY_W / 2 - 6, y2, 14);
+      const ym = y1 + 60;
+      d = `M ${x1 + STORY_W + 6} ${ym} L ${x2 - 10} ${ym}`;
     }
-    routeLayer.innerHTML += `<path d="${d}" fill="none" stroke-linejoin="round"
-      stroke="${open ? "var(--ink)" : "var(--ink-soft)"}" stroke-width="${open ? 3 : 2}"
-      stroke-dasharray="${open ? "none" : "6 9"}" opacity="${open ? 0.55 : 0.25}"
-      marker-end="url(#arrow)" filter="url(#wobble)"/>`;
+    route += `<path d="${d}" fill="none" stroke-linejoin="round" stroke="${v1.color}"
+      stroke-width="${open ? 3 : 2}" stroke-dasharray="${open ? "12 7" : "4 9"}" opacity="${open ? 0.75 : 0.3}" marker-end="url(#arrow)"/>`;
   }
+  routeLayer.innerHTML = route;
   // ниточки-отношения
   const seen = new Set();
+  let rels = "";
   for (const n of NODES) {
     if (!isNodeOpen(n.id)) continue;
     for (const [a, b, type, label] of (n.rels || [])) {
@@ -1971,45 +2132,46 @@ function drawStrings() {
       const dist = Math.hypot(x2 - x1, y2 - y1);
       const sag = Math.min(80, 14 + dist * 0.07);
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
-      relLayer.innerHTML += `<path d="${sagPath(x1, y1, x2, y2, sag)}" fill="none"
-        stroke="${COLORS[type]}" stroke-width="2.6" ${type === "intr" ? 'stroke-dasharray="8 7"' : ""}
-        opacity="0.8" filter="url(#wobble)"/>
-        <text x="${mx}" y="${my - 4}" text-anchor="middle" font-family="Caveat, cursive" font-size="19"
-          fill="${COLORS[type]}" paint-order="stroke" stroke="var(--board-bg)" stroke-width="5">${label}</text>`;
+      rels += `<path d="${sagPath(x1, y1, x2, y2, sag)}" fill="none" stroke-linecap="round"
+        stroke="${COLORS[type]}" stroke-width="2.4" ${type === "intr" ? 'stroke-dasharray="9 7"' : ""} opacity="0.78"/>
+        <text x="${mx}" y="${my - 4}" text-anchor="middle" font-family="Old Standard TT, Georgia, serif" font-style="italic" font-size="18"
+          fill="${COLORS[type]}" paint-order="stroke" stroke="var(--paper)" stroke-width="5">${label}</text>`;
     }
   }
+  relLayer.innerHTML = rels;
 }
 
 function spotlight(nodeId) {
   castLayer.innerHTML = "";
-  document.querySelectorAll(".char").forEach(el => el.classList.remove("spotlit", "dimmed"));
+  document.querySelectorAll(".char").forEach(e => e.classList.remove("spotlit", "dimmed"));
   if (!nodeId) return;
   const n = NODES[nodeIndex[nodeId]];
   const cast = new Set(n.cast.filter(isCharVisible));
   const [sx, sy] = storyCenter(nodeIndex[nodeId]);
-  document.querySelectorAll(".char").forEach(el => {
-    el.classList.add(cast.has(el.dataset.char) ? "spotlit" : "dimmed");
-  });
+  document.querySelectorAll(".char").forEach(e => e.classList.add(cast.has(e.dataset.char) ? "spotlit" : "dimmed"));
+  let s = "";
   for (const id of cast) {
     const [cx2, cy2] = charCenter(id);
-    castLayer.innerHTML += `<path d="${sagPath(sx, sy - 80, cx2, cy2 + 70, 30)}" fill="none"
-      stroke="var(--marker-orange)" stroke-width="2" stroke-dasharray="3 6" opacity="0.65" filter="url(#wobble)"/>`;
+    s += `<path d="${sagPath(sx, sy - 80, cx2, cy2 + 70, 30)}" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="3 6" opacity="0.6"/>`;
   }
+  castLayer.innerHTML = s;
 }
 
-/* ═════════════ МОДАЛКИ ═════════════ */
+/* ═════════════ ОКНА ═════════════ */
 function openStory(id) {
   const n = NODES[nodeIndex[id]];
   spotlight(id);
   const newChars = new Set(Object.keys(CHARACTERS).filter(c => CHARACTERS[c].intro === id));
+  const v = storyPos(nodeIndex[id])[2];
+  const pn = partOf(n);
   modalBox.innerHTML = `
-    <button class="close" aria-label="Закрыть">✕ </button>
-    <div class="where">${n.part}</div>
+    <button class="close" aria-label="Закрыть">✕</button>
+    <div class="where">${n.part}${v.parts[pn] ? " · " + v.parts[pn] : ""}</div>
     <h2>${nodeIndex[id] + 1}. ${n.title}</h2>
     <ul>${n.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
     <div class="section-label">Действующие лица</div>
     <div class="cast-chips">${n.cast.filter(isCharVisible).map(c =>
-      `<button class="chip${newChars.has(c) ? " new" : ""}" data-char="${c}"><span class="chip-face">${faceHTML(c, 64)}</span>${CHARACTERS[c].name}</button>`).join("")}</div>
+      `<button class="chip${newChars.has(c) ? " new" : ""}" data-char="${c}"><span class="chip-face">${faceHTML(c, 28)}</span>${CHARACTERS[c].name}</button>`).join("")}</div>
     <p class="foot-note" style="margin-top:0.8rem">★ — персонаж впервые появляется здесь. Нажми на имя — откроется досье.</p>`;
   openVeil();
 }
@@ -2017,10 +2179,18 @@ function openStory(id) {
 function openChar(id) {
   const ch = CHARACTERS[id];
   const motives = ch.motives.filter(m => isNodeOpen(m.node));
+  const two = END_PORTRAITS.has(id) && PORTRAITS.has(id);
+  const frame = two
+    ? `<div class="miniature">${faceHTML(id, 180, { cls: "age-start" })}${faceHTML(id, 180, { end: true, cls: "age-end off" })}</div>
+       <div class="ages" role="group" aria-label="Портрет">
+         <button aria-pressed="true" data-age="start">в начале<small>${NODES[nodeIndex[ch.intro]].part.split(" · ")[0]}</small></button>
+         <button aria-pressed="false" data-age="end">в конце<small>эпилог, 1820</small></button>
+       </div>`
+    : `<div class="miniature"><div class="avatar">${faceHTML(id, 180)}</div></div>`;
   modalBox.innerHTML = `
     <button class="close" aria-label="Закрыть">✕</button>
     <div class="char-head">
-      <div class="polaroid"><div class="avatar">${faceHTML(id, 384)}</div><div class="caption">${ch.name.split(" ").slice(-1)[0]}</div></div>
+      <div class="miniature-wrap">${frame}</div>
       <div><div class="where">${ch.group}</div><h2 style="margin:0">${ch.name}</h2></div>
     </div>
     <p class="bio">${ch.bio}</p>
@@ -2034,14 +2204,14 @@ function openChar(id) {
 function openHelp() {
   modalBox.innerHTML = `
     <button class="close" aria-label="Закрыть">✕</button>
-    <h2>Как пользоваться доской</h2>
+    <h2>Как читать карту</h2>
     <ul>
-      <li>Доска двигается: тяни мышкой или пальцем, кнопки + / − — масштаб.</li>
-      <li>Жёлтые стикеры внизу — сюжет по порядку, ряд за рядом слева направо. Открытые можно читать, на 🔒 спойлеров нет.</li>
-      <li>Книга дочитана — открыты все эпизоды, персонажи и ниточки.</li>
-      <li>Карточки с портретами — досье персонажей: кто такой, приметы и как меняется его мотивация.</li>
-      <li>Клик по стикеру подсвечивает его участников на доске.</li>
-      <li>↺ — снова открыть всё, если что-то закрылось.</li>
+      <li>Карту можно двигать пальцем или мышью. Приблизить — щипком двумя пальцами, жестом на тачпаде или кнопками + / −.</li>
+      <li>Сверху — «губернии»: семьи и лагеря героев. Цветные нити — кто кому кем приходится.</li>
+      <li>Ниже — ход событий: полоса на каждый том и эпилог, с годами действия по частям. Читается ряд за рядом слева направо, по линии марша.</li>
+      <li>Нажми на эпизод — откроется конспект, а его участники подсветятся на карте.</li>
+      <li>Нажми на портрет — откроется досье: кто такой и как меняется по ходу книги. У кого помечено «⟷ 1820», есть второй портрет — каким герой стал в эпилоге.</li>
+      <li>☾ — ночная карта, ↺ — снова открыть всё прочитанное.</li>
     </ul>
     <p class="foot-note">${unlocked === NODES.length ? `Открыты все ${NODES.length} эпизодов — книга дочитана.` : `Сейчас открыто ${unlocked} из ${NODES.length} эпизодов — до «${NODES[unlocked - 1].title}».`}</p>`;
   openVeil();
@@ -2051,16 +2221,23 @@ function openVeil() { veil.classList.add("open"); }
 function closeVeil() { veil.classList.remove("open"); spotlight(null); }
 
 veil.addEventListener("click", e => {
-  if (e.target === veil || e.target.closest(".close")) closeVeil();
+  if (e.target === veil || e.target.closest(".close")) return closeVeil();
   const chip = e.target.closest(".chip");
-  if (chip) openChar(chip.dataset.char);
+  if (chip) return openChar(chip.dataset.char);
+  const age = e.target.closest(".ages button");
+  if (age) {
+    const end = age.dataset.age === "end";
+    modalBox.querySelectorAll(".ages button").forEach(b => b.setAttribute("aria-pressed", String(b === age)));
+    modalBox.querySelector(".age-start")?.classList.toggle("off", end);
+    modalBox.querySelector(".age-end")?.classList.toggle("off", !end);
+  }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeVeil(); });
 
 /* ═════════════ ПРОГРЕСС ═════════════ */
 function updateProgress() {
   document.getElementById("progressLabel").textContent = unlocked === NODES.length
-    ? `✓ дочитано · ${NODES.length} эпизодов`
+    ? `дочитано · ${NODES.length} эпизодов`
     : `открыто ${unlocked} / ${NODES.length} · ${NODES[unlocked - 1].part.replace(/ · гл.*$/, "")}`;
 }
 
@@ -2071,15 +2248,13 @@ function unlockNext() {
   render();
   const n = NODES[unlocked - 1];
   const fresh = Object.keys(CHARACTERS).filter(c => CHARACTERS[c].intro === n.id);
-  document.querySelectorAll(".char").forEach(el => {
-    if (fresh.includes(el.dataset.char)) el.classList.add("pop-in");
-  });
+  document.querySelectorAll(".char").forEach(e => { if (fresh.includes(e.dataset.char)) e.classList.add("pop-in"); });
   openStory(n.id);
 }
 
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (confirm("Вернуть доску к прочитанному (открыть все эпизоды)?")) {
-    unlocked = INITIAL_UNLOCKED; localStorage.setItem(LS_KEY, INITIAL_UNLOCKED); render(); scrollToFrontier();
+  if (confirm("Вернуть карту к прочитанному (открыть все эпизоды)?")) {
+    unlocked = INITIAL_UNLOCKED; localStorage.setItem(LS_KEY, INITIAL_UNLOCKED); render(); scrollToStart();
   }
 });
 document.getElementById("helpBtn").addEventListener("click", openHelp);
@@ -2088,8 +2263,8 @@ document.getElementById("helpBtn").addEventListener("click", openHelp);
 const themeBtn = document.getElementById("themeBtn");
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
-  drawStrings();
+  themeBtn.textContent = t === "dark" ? "☀" : "☾";
+  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#362b20" : "#efe2c2";
 }
 applyTheme(localStorage.getItem(LS_THEME) ||
   (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
@@ -2098,49 +2273,135 @@ themeBtn.addEventListener("click", () => {
   localStorage.setItem(LS_THEME, t); applyTheme(t);
 });
 
-/* ═════════════ ЗУМ И ПАН ═════════════ */
-const ZOOM_MIN = 0.18, ZOOM_MAX = 1.6;
-function applyZoom() {
-  zoomwrap.style.transform = `scale(${zoom})`;
-  zoomwrap.style.width = BOARD_W * zoom + "px";
-  zoomwrap.style.height = BOARD_H * zoom + "px";
-  let cell = 40 * zoom;
-  while (cell < 18) cell *= 2; // при сильном отдалении клетка укрупняется, чтобы не рябило
-  viewport.style.backgroundSize = `${cell}px ${cell}px`;
-}
-/* зум к точке (cx, cy — клиентские координаты); без точки — к центру вьюпорта */
-function setZoom(newZoom, cx, cy) {
-  const rect = viewport.getBoundingClientRect();
-  if (cx === undefined) { cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2; }
-  const px = (viewport.scrollLeft + cx - rect.left) / zoom;
-  const py = (viewport.scrollTop + cy - rect.top) / zoom;
-  zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, newZoom));
-  applyZoom();
-  viewport.scrollLeft = px * zoom - (cx - rect.left);
-  viewport.scrollTop = py * zoom - (cy - rect.top);
-}
-document.getElementById("zoomIn").addEventListener("click", () => setZoom(zoom * 1.2));
-document.getElementById("zoomOut").addEventListener("click", () => setZoom(zoom / 1.2));
+/* ═════════════ ЗУМ И ПАН ═════════════
+   Прокрутка — нативная (инерция, плавность). Масштаб во время жеста меняем только
+   через transform на .board (без перерасчёта вёрстки), а в конце жеста «фиксируем»:
+   меняем размер распорки и прокрутку одним кадром. */
+const ZOOM_MIN = 0.16, ZOOM_MAX = 1.8;
+const clampZoom = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 
-/* пинч на тачпаде мака: браузер шлёт wheel с ctrlKey=true */
+function applyZoom() {
+  board.style.transform = `scale(${zoom})`;
+  sizer.style.width = Math.ceil(BOARD_W * zoom) + "px";
+  sizer.style.height = Math.ceil(BOARD_H * zoom) + "px";
+}
+
+let preview = null; // { px, py, z } — точка доски под пальцами и текущий масштаб жеста
+function beginPreview(cx, cy) {
+  const r = viewport.getBoundingClientRect();
+  const ox = sizer.offsetLeft;
+  preview = { ox, px: (viewport.scrollLeft + cx - r.left - ox) / zoom, py: (viewport.scrollTop + cy - r.top) / zoom, z: zoom, cx, cy };
+  board.classList.add("previewing");
+}
+function updatePreview(z, cx, cy) {
+  if (!preview) return;
+  preview.z = clampZoom(z); preview.cx = cx; preview.cy = cy;
+  const r = viewport.getBoundingClientRect();
+  // точка (px, py) доски остаётся под (cx, cy); текущую прокрутку учитываем на лету
+  const tx = cx - r.left + viewport.scrollLeft - preview.ox - preview.px * preview.z;
+  const ty = cy - r.top + viewport.scrollTop - preview.py * preview.z;
+  board.style.transform = `translate(${tx}px, ${ty}px) scale(${preview.z})`;
+}
+function commitPreview() {
+  if (!preview) return;
+  const { px, py, z, cx, cy } = preview;
+  preview = null;
+  const r = viewport.getBoundingClientRect();
+  zoom = z;
+  applyZoom();
+  viewport.scrollLeft = px * zoom + sizer.offsetLeft - (cx - r.left);
+  viewport.scrollTop = py * zoom - (cy - r.top);
+  requestAnimationFrame(() => board.classList.remove("previewing"));
+  syncImageSizes();
+}
+function setZoom(z, cx, cy) {
+  const r = viewport.getBoundingClientRect();
+  if (cx === undefined) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+  beginPreview(cx, cy); preview.z = clampZoom(z); commitPreview();
+}
+/* плавный зум кнопками: анимируем transform, в конце фиксируем */
+let zoomAnim = null;
+function animateZoom(factor) {
+  const r = viewport.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let base = zoom;
+  if (zoomAnim) { base = zoomAnim.target; cancelAnimationFrame(zoomAnim.raf); zoomAnim = null; commitPreview(); }
+  const target = clampZoom(base * factor), from = zoom, t0 = performance.now(), dur = 200;
+  beginPreview(cx, cy);
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    updatePreview(from + (target - from) * e, cx, cy);
+    if (k < 1) zoomAnim.raf = requestAnimationFrame(step); else { zoomAnim = null; commitPreview(); }
+  };
+  zoomAnim = { target, raf: requestAnimationFrame(step) };
+}
+document.getElementById("zoomIn").addEventListener("click", () => animateZoom(1.35));
+document.getElementById("zoomOut").addEventListener("click", () => animateZoom(1 / 1.35));
+
+/* картинкам на карточках — размер под текущий масштаб (мелкий файл при отдалении) */
+let lastSizes = "";
+function syncImageSizes() {
+  const s = cardSizes();
+  if (s === lastSizes) return;
+  lastSizes = s;
+  document.querySelectorAll(".card-img").forEach(img => { img.sizes = s; });
+}
+
+/* щипок на тачпаде: браузер шлёт wheel с ctrlKey=true; фиксируем, когда жест затих */
+let wheelTimer = 0;
 viewport.addEventListener("wheel", e => {
   if (!e.ctrlKey) return; // обычная прокрутка — нативная
   e.preventDefault();
-  setZoom(zoom * Math.exp(-e.deltaY * 0.012), e.clientX, e.clientY);
+  if (!preview) beginPreview(e.clientX, e.clientY);
+  updatePreview(preview.z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(commitPreview, 140);
 }, { passive: false });
 
-/* Safari шлёт gesture-события вместо ctrl+wheel */
-let gestureStartZoom = null;
-viewport.addEventListener("gesturestart", e => { e.preventDefault(); gestureStartZoom = zoom; });
-viewport.addEventListener("gesturechange", e => {
+/* Safari на Mac: gesture-события вместо ctrl+wheel; на iOS гасим нативный зум страницы */
+let gestureZoom = null;
+viewport.addEventListener("gesturestart", e => {
   e.preventDefault();
-  if (gestureStartZoom) setZoom(gestureStartZoom * e.scale, e.clientX, e.clientY);
+  if (pinch) return; // на iOS щипок ведут touch-события
+  gestureZoom = zoom; beginPreview(e.clientX, e.clientY);
 });
-viewport.addEventListener("gestureend", e => { e.preventDefault(); gestureStartZoom = null; });
+viewport.addEventListener("gesturechange", e => { e.preventDefault(); if (gestureZoom && !pinch) updatePreview(gestureZoom * e.scale, e.clientX, e.clientY); });
+viewport.addEventListener("gestureend", e => { e.preventDefault(); if (gestureZoom && !pinch) commitPreview(); gestureZoom = null; });
 
+/* щипок двумя пальцами на телефоне */
+let pinch = null, pinchRaf = 0;
+const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1;
+viewport.addEventListener("touchstart", e => {
+  if (e.touches.length !== 2) return;
+  const [cx, cy] = mid(e.touches);
+  if (preview) commitPreview();
+  pinch = { d0: dist(e.touches), z0: zoom, cx, cy, d: dist(e.touches) };
+  beginPreview(cx, cy);
+}, { passive: true });
+viewport.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length !== 2) return;
+  if (e.cancelable) e.preventDefault(); // двигаем сами, без двойной прокрутки
+  [pinch.cx, pinch.cy] = mid(e.touches);
+  pinch.d = dist(e.touches);
+  if (!pinchRaf) pinchRaf = requestAnimationFrame(() => {
+    pinchRaf = 0;
+    if (pinch) updatePreview(pinch.z0 * pinch.d / pinch.d0, pinch.cx, pinch.cy);
+  });
+}, { passive: false });
+const endPinch = e => {
+  if (!pinch || e.touches.length >= 2) return;
+  cancelAnimationFrame(pinchRaf); pinchRaf = 0;
+  updatePreview(pinch.z0 * pinch.d / pinch.d0, pinch.cx, pinch.cy);
+  pinch = null;
+  commitPreview();
+};
+viewport.addEventListener("touchend", endPinch);
+viewport.addEventListener("touchcancel", endPinch);
+
+/* перетаскивание мышью */
 let drag = null;
 viewport.addEventListener("mousedown", e => {
-  if (e.target.closest(".char, .story, button")) return;
+  if (e.button !== 0 || e.target.closest(".char, .story, button")) return;
   drag = { x: e.clientX, y: e.clientY, sl: viewport.scrollLeft, st: viewport.scrollTop };
   viewport.classList.add("dragging");
 });
@@ -2153,10 +2414,15 @@ window.addEventListener("mouseup", () => { drag = null; viewport.classList.remov
 
 document.getElementById("legendTitle").addEventListener("click", () =>
   document.getElementById("legend").classList.toggle("collapsed"));
-if (window.innerWidth < 700) document.getElementById("legend").classList.add("collapsed");
+if (isPhone) document.getElementById("legend").classList.add("collapsed");
 
-function scrollToFrontier() {
-  if (unlocked === NODES.length) { viewport.scrollLeft = 0; viewport.scrollTop = 0; return; } // всё прочитано — начинаем с героев
+/* старт: картуш по центру, если всё прочитано; иначе — текущий эпизод */
+function scrollToStart() {
+  if (unlocked === NODES.length) {
+    viewport.scrollLeft = 1700 * zoom - viewport.clientWidth / 2;
+    viewport.scrollTop = 0;
+    return;
+  }
   const [x, y] = storyCenter(unlocked - 1);
   viewport.scrollLeft = x * zoom - viewport.clientWidth / 2;
   viewport.scrollTop = y * zoom - viewport.clientHeight / 2;
@@ -2164,14 +2430,17 @@ function scrollToFrontier() {
 
 /* ═════════════ СТАРТ ═════════════ */
 function syncTopbar() {
-  document.documentElement.style.setProperty("--topbar-h",
-    document.querySelector(".topbar").offsetHeight + "px");
+  document.documentElement.style.setProperty("--topbar-h", document.querySelector(".topbar").offsetHeight + "px");
 }
 syncTopbar();
 window.addEventListener("resize", syncTopbar);
 applyZoom();
+renderStatic();
 render();
-scrollToFrontier();
+lastSizes = cardSizes();
+scrollToStart();
+/* шрифт догрузился — высота карточек могла измениться, перерисуем линию марша */
+document.fonts?.ready.then(drawStrings);
 </script>
 </body>
 </html>
